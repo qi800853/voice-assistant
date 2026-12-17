@@ -1,0 +1,5 @@
+- [2026-12-18-voice-hud-interrupt-hint] 识别/思考状态在 HUD 胶囊显示「再按热键打断」提示（来源：#1 代码审查 R-1）
+- [2026-12-18-voice-hud-multiscreen] HUD 按鼠标所在显示器定位，而非固定主屏（来源：#1 代码审查 P2）
+- [2026-12-18-voice-thinking-wrap] 思考态用户长问题子框开启换行避免裁切（来源：#1 代码审查 P2）
+- [2026-12-18-voice-tts-long-text] 超过 10,000 计费字符的回答截断或分段朗读（来源：#1 代码审查 P2）
+- [2026-12-18-voice-conversation-lock] `Conversation.messages_for` 加锁快照，消除旧轮次并发读（来源：#1 代码审查 P2）
