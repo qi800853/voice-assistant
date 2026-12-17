@@ -20,7 +20,7 @@
 ### 2. 日志入口、单实例、自启切换与卸载选择（AC-6）
 - 操作：1) 右键托盘「语」→「打开日志文件夹」，打开 `voice-assistant.log` 看中文日志与是否无 API Key 2) 再次双击已安装的 `VoiceAssistant.exe`，观察托盘是否仍只有一个实例 3) 在设置窗确认「开机自动启动」为开并点保存（把自启注册表刷新为安装目录 exe；可用 `reg query HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v VoiceAssistant` 核对）4) 从「设置 → 应用」或开始菜单卸载，询问「是否同时删除…」时先选「否」；确认程序目录与自启项被移除、配置日志仍在（可再安装一次或直接打开 `%APPDATA%\VoiceAssistant` 核对；若想彻底清理可再卸载一次选「是」）
 - 预期：日志目录可打开、日志中文可读且不含 API Key；重复启动不出现第二实例；自启项指向安装目录 exe；卸载中文询问默认保留，选「否」保留配置日志、选「是」删除 `%APPDATA%\VoiceAssistant`
-- [ ] 通过
+- [x] 通过（用户确认 2026-12-18「通过」）
 
 ## 已自动验证
 其余 4 条（AC-2~AC-5）已由 eo-test 独立验证通过（198 项 pytest 通过），见 test.md；implement 自验见 implement.md「自验」节。
