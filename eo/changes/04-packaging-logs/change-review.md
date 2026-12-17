@@ -1,5 +1,5 @@
 # 方案审查 — #4 本地脱敏日志与安装包分发
-> 结论：可进入 implement（P0 0 / P1 2）｜ 基线 d035504 ｜ 第 1 轮 ｜ 更新 2026-12-18
+> 结论：可进入 implement（P0 0 / P1 2）｜ 基线 faf2753 ｜ 第 1 轮 ｜ 更新 2026-12-18
 
 | ID | 级别 | 摘要 | 位置 | 状态 | 处置（修订方填） |
 |---|---|---|---|---|---|
@@ -9,11 +9,11 @@
 ## 前提核验
 | 断言 | 基线 | 证据 | 判定 |
 |---|---|---|---|
-| 本机已装 Inno Setup 6 且 `ISCC.exe` 可调用 | HEAD d035504 环境探测 | `C:\Program Files (x86)\Inno Setup 6\ISCC.exe` 可运行（Inno Setup 6 命令行编译器）；`Languages/` 仅 `English.isl` | 成立 |
-| PyInstaller 尚未安装，可用 uv 安装 | HEAD d035504 环境探测 | `.venv/Scripts/python.exe -m PyInstaller --version` → `No module named PyInstaller`；uv/网络可用（M1–M3 安装依赖成功） | 成立 |
-| 当前无根 README.md，只有 DESIGN.md/AGENTS.md | HEAD d035504 | 仓库根无 `README.md`；待新建用户向说明 | 成立 |
-| 现有日志只写 stderr、无文件 handler | HEAD d035504 | `src/voice_assistant/logging_setup.py` `setup_logging` 仅 `StreamHandler` | 成立 |
-| 冻结态资源路径未适配（`project_root()` 依赖源文件层级） | HEAD d035504 | `config.py: project_root()`、`audio.py: SOUNDS_DIR = project_root()/assets/sounds` | 成立 |
+| 本机已装 Inno Setup 6 且 `ISCC.exe` 可调用 | HEAD faf2753 环境探测 | `C:\Program Files (x86)\Inno Setup 6\ISCC.exe` 可运行（Inno Setup 6 命令行编译器）；`Languages/` 仅 `English.isl` | 成立 |
+| PyInstaller 尚未安装，可用 uv 安装 | HEAD faf2753 环境探测 | `.venv/Scripts/python.exe -m PyInstaller --version` → `No module named PyInstaller`；uv/网络可用（M1–M3 安装依赖成功） | 成立 |
+| 当前无根 README.md，只有 DESIGN.md/AGENTS.md | HEAD faf2753 | 仓库根无 `README.md`；待新建用户向说明 | 成立 |
+| 现有日志只写 stderr、无文件 handler | HEAD faf2753 | `src/voice_assistant/logging_setup.py` `setup_logging` 仅 `StreamHandler` | 成立 |
+| 冻结态资源路径未适配（`project_root()` 依赖源文件层级） | HEAD faf2753 | `config.py: project_root()`、`audio.py: SOUNDS_DIR = project_root()/assets/sounds` | 成立 |
 | 现有自启项指向开发 pythonw，安装后需切换 | 本机注册表探测 | `HKCU\...\Run\VoiceAssistant` = `"C:\语音助手\.venv\Scripts\pythonw.exe" -m voice_assistant` | 成立 |
 | M3 剩余两个出口由 #4 认领 | HEAD 工作区 | `eo/docs/milestones.md` M3 出口「本地脱敏日志」「打包分发与使用说明」均带（#4） | 成立 |
 

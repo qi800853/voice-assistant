@@ -7,8 +7,8 @@ brief: 按住热键说「帮我打开记事本并输入今天的待办」，助�
 status: archived
 type: feature
 gates: [plan-review, test, code-review]
-base_commit: 57cc437
-commits: [82b3bcb, 92d4854, 91a0eb0, c1248bf, e36bd84, 2d3d89c]
+base_commit: e528b37
+commits: [e1ad13a, 38e05fd, 65420cc, 63f7a63, 9ddcd26, 941d43e]
 created: 2026-12-18
 ---
 

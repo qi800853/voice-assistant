@@ -7,8 +7,8 @@ brief: 托盘右键打开设置窗，可改 DeepSeek API Key（DPAPI 加密保�
 status: archived
 type: feature
 gates: [plan-review, test, code-review]
-base_commit: 1a7a720
-commits: [2463170, 14a16aa, 57f8bbc, 88b074b, 0726070, 065a61f, d9dd785]
+base_commit: 18e1f13
+commits: [33f8dd0, 05ea6c9, 7aff769, b6e012e, de44c26, b0dd838, 73705b9]
 created: 2026-12-18
 ---
 

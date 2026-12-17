@@ -7,8 +7,8 @@ brief: 按住 Ctrl+Shift+Space 说一句话，松开后底部胶囊显示转写�
 status: archived
 type: bootstrap
 gates: [plan-review, test, code-review]
-base_commit: 59a4f99
-commits: [937dcf4, 901c662, cbdcae3, 4807f39, 288a548, 94a57a3, 6561c6d]
+base_commit: 1c164d2
+commits: [8a1ffc7, cbc4090, df6bb96, 5e5048e, 26ea363, 4c24df7, d102a8a]
 created: 2026-12-18
 ---
 

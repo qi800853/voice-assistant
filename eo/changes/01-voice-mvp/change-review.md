@@ -1,5 +1,5 @@
 # 方案审查 — #1 语音对话 MVP
-> 结论：可进入 implement（P0 0 / P1 1）｜ 基线 59a4f99 ｜ 第 1 轮 ｜ 更新 2026-12-18
+> 结论：可进入 implement（P0 0 / P1 1）｜ 基线 1c164d2 ｜ 第 1 轮 ｜ 更新 2026-12-18
 
 | ID | 级别 | 摘要 | 位置 | 状态 | 处置（修订方填） |
 |---|---|---|---|---|---|
@@ -8,9 +8,9 @@
 ## 前提核验
 | 断言 | 基线 | 证据 | 判定 |
 |---|---|---|---|
-| 仓库尚无应用代码、依赖清单与测试 | HEAD 59a4f99 | `git show --stat 59a4f99`（仅文档、原型与 skill） | 成立 |
+| 仓库尚无应用代码、依赖清单与测试 | HEAD 1c164d2 | `git show --stat 1c164d2`（仅文档、原型与 skill） | 成立 |
 | DeepSeek 官方提供 ASR/TTS 独立接口，对话模型名为 `deepseek-flash` | 外部文档 2026-12-17 查证 | api-docs.deepseek.com `guides/asr`（`/v1/tools/asr`、16 位 PCM WAV、≤120s/8MiB）、`guides/tts`（`/v1/tools/tts`、wav/pcm、stella/tide）、`quick_start/pricing`（`deepseek-flash`） | 成立 |
-| 方案 A 原型与截图存在，六个状态齐全 | HEAD 59a4f99 | `eo/prototype/2026-12-18-hud/variant-a-capsule.html` 与 `shots/a-speaking.png`、`a-recording.png` | 成立 |
+| 方案 A 原型与截图存在，六个状态齐全 | HEAD 1c164d2 | `eo/prototype/2026-12-18-hud/variant-a-capsule.html` 与 `shots/a-speaking.png`、`a-recording.png` | 成立 |
 | plinkfx MCP 可用于渲染音效 | 本会话工具清单 | `mcp__plinkfx__list_sounds/render_sound/check_sound` schema 已加载 | 成立 |
 | 路线图 M1 七个出口项均已由 #1 认领 | HEAD 工作区 | `eo/docs/milestones.md:18-26` 均带（#1） | 成立 |
 

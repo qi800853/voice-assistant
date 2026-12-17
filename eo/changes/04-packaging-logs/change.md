@@ -7,8 +7,8 @@ brief: 本地 1MB×3 脱敏日志与托盘「打开日志文件夹」，PyInstal
 status: archived
 type: feature
 gates: [plan-review, test, code-review]
-base_commit: d035504
-commits: [a71056e, 8acbed1, b8a3814, caf5bbb, 22e25a2, c161625, 8a62400, f6bc9db]
+base_commit: faf2753
+commits: [1fa08c4, 3033276, fee2972, d60350a, ed38196, 03830c4, bb5dc15, 2a939a0]
 created: 2026-12-18
 ---
 

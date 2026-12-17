@@ -1,5 +1,5 @@
 # 方案审查 — #2 电脑操作代理
-> 结论：可进入 implement（P0 0 / P1 1）｜ 基线 57cc437 ｜ 第 1 轮 ｜ 更新 2026-12-18
+> 结论：可进入 implement（P0 0 / P1 1）｜ 基线 e528b37 ｜ 第 1 轮 ｜ 更新 2026-12-18
 
 | ID | 级别 | 摘要 | 位置 | 状态 | 处置（修订方填） |
 |---|---|---|---|---|---|
@@ -11,7 +11,7 @@
 | `deepseek-flash` 支持视觉图片输入，且图片可出现在 tool 消息中 | 外部文档 2026-12-17 查证 | api-docs.deepseek.com `guides/vision`（image_url base64、PNG/JPEG、tool 消息可含图片、单图 ≤32 MiB） | 成立 |
 | 对话 API 为 OpenAI 兼容 tools 格式，可返回 tool_calls 并回传 tool 消息 | 外部文档 2026-12-17 查证 | `guides/tool_calls`、`api/create-chat-completion`（tools 为 function 数组） | 成立 |
 | `deepseek-flash`（V4.1-Flash-1214+）支持 Computer Use 能力，客户端负责截图与执行 | 外部文档 2026-12-17 查证 | `guides/computer_use`（官方未定义固定工具 schema，由客户端定义动作并执行） | 成立（工具 schema 自定，逻辑坐标待真机联调 OQ-1） |
-| M1 管线可扩展出工具调用与语音确认，且有 66 项回归测试兜底 | HEAD 57cc437 | `src/voice_assistant/pipeline.py`、`tests/`（66 passed） | 成立 |
+| M1 管线可扩展出工具调用与语音确认，且有 66 项回归测试兜底 | HEAD e528b37 | `src/voice_assistant/pipeline.py`、`tests/`（66 passed） | 成立 |
 | M2 六个出口项已由 #2 认领、路线图 M2 进行中 | HEAD 工作区 | `eo/docs/milestones.md` M2 节均带（#2） | 成立 |
 
 ## 试过的攻击面
