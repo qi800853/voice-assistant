@@ -7,6 +7,7 @@ name = "voice-assistant"
 version = "0.1.0"
 description = "Windows 语音对话助手：长按热键说话，松开得到语音回答"
 requires-python = ">=3.12"
+license = { text = "MIT" }
 dependencies = [
     "PySide6>=6.7",
     "sounddevice>=0.4.6",

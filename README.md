@@ -112,3 +112,10 @@ uv pip install --python .venv/Scripts/python.exe -e ".[dev]"
 
 - `dist/`、`build/` 不入库；`.env`、`config.json`、日志不会被打进安装包。
 - 开发约束与流程文档见 `AGENTS.md`、`DESIGN.md`、`eo/docs/README.md`；本地环境细节见 `eo/handbook/deploy/local-dev.md`。
+
+## 许可证
+
+本项目以 [MIT 许可证](LICENSE) 发布，版权人 qi800853（2026）。你可以自由使用、修改、分发本软件，包括商业用途，只需在各副本或实质性部分中保留版权声明与许可声明；软件按「原样」提供，不附带任何担保。
+
+第三方依赖（PySide6、sounddevice、numpy、httpx、pynput、mss、pyautogui、pyperclip 等）遵循各自许可证。
+

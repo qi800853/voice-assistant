@@ -112,3 +112,10 @@ Build the installer (requires Inno Setup 6 installed; `ISCC.exe` must be availab
 
 - `dist/` and `build/` are not committed; `.env`, `config.json`, and logs are never bundled into the installer.
 - Development rules and workflow docs: `AGENTS.md`, `DESIGN.md`, `eo/docs/README.md`; local environment details: `eo/handbook/deploy/local-dev.md`. (Most internal docs are written in Chinese.)
+
+## License
+
+This project is released under the [MIT License](LICENSE), copyright (c) 2026 qi800853. You may use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the software, including for commercial purposes, provided the copyright and permission notices are retained in all copies or substantial portions. The software is provided "as is", without warranty of any kind.
+
+Third-party dependencies (PySide6, sounddevice, numpy, httpx, pynput, mss, pyautogui, pyperclip, and others) remain under their respective licenses.
+
