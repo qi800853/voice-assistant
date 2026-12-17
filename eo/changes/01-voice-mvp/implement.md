@@ -27,7 +27,7 @@
 | AC-3 | `pytest tests/test_audio_hotkey.py tests/test_hud.py -q` | ✅ 状态序 recording→recognizing→thinking→speaking→idle，转写/回答文本进 HUD；截图 `shots/2-*.png` |
 | AC-4 | `pytest tests/test_pipeline.py -q` | ✅ 第二轮携带上一轮、12 轮裁剪为最近 10 轮、新实例历史为空 |
 | AC-5 | `pytest tests/test_pipeline.py -q` | ✅ 播报中按热键 1.5s 内停播并回到 recording，旧轮次无状态写入；慢回答不覆盖新录音 |
-| AC-6 | `pytest tests/test_config_logging.py -q`；真实启动冒烟 | ✅ 缺 Key 返回 error 更新且不联网；日志脱敏测试通过；启动日志正常 |
+| AC-6 | `pytest tests/test_config_logging.py tests/test_pipeline_edges.py -q`；真实启动冒烟 | ✅ 缺 Key（含真实 DeepSeekClient）返回 error 更新且不联网；日志脱敏测试通过；启动日志正常 |
 | AC-7 | `pytest tests/test_deepseek.py tests/test_pipeline.py -q` | ✅ 429/503/504 各重试一次并映射可读错误；失败后再次长按可恢复 |
 | 真实 API | 脚本调用 `DeepSeekClient` TTS→ASR→对话 | ✅ TTS 返回 105644 字节 RIFF；ASR 回读「你好，我是语音助手。」；对话返回「连接成功」 |
 | 全量 | `.venv/Scripts/python.exe -m pytest -q` | ✅ 45 passed |
@@ -42,3 +42,4 @@
 | 条目 | 修复位置 | 根因与修法 | 同层验证 |
 |---|---|---|---|
 | P-1 | `eo/changes/01-voice-mvp/change.md` §3 | 写入范围补 `.env.example` | 文档核对 |
+| T-1 | `src/voice_assistant/deepseek.py` | `DeepSeekClient` 补 `has_api_key` 属性，供 `Pipeline.initial_update()` 判断缺 Key | `.venv/Scripts/python.exe -m pytest -q` ✅ 66 passed |

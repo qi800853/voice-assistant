@@ -65,6 +65,10 @@ class DeepSeekClient:
         self._sleep = sleep
         register_secret(self._api_key)
 
+    @property
+    def has_api_key(self) -> bool:
+        return bool(self._api_key)
+
     def _request(self, method: str, path: str, action: str, **kwargs: Any) -> httpx.Response:
         if not self._api_key:
             raise DeepSeekError(MISSING_KEY_MESSAGE, MISSING_KEY_HINT)
