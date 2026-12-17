@@ -30,4 +30,4 @@ flowchart LR
 | 设置与启动 | `config.py`/`dpapi.py` 配置与密钥；`hotkey_config.py` 热键规范化；`settings_ui.py` 深色单列设置窗；`autostart.py`/`single_instance.py` 自启与单实例 | [modules/settings.md](modules/settings.md) |
 
 ## 现在到哪
-M1 语音对话 MVP（#1）与 M2 电脑操作代理（#2）已归档完成。M3 日常可用与分发进行中：#3 设置界面与开机自启已完成实现（深色单列设置窗、任意录制热键、DPAPI 加密 Key、音色/音量热更新、开机自启与单实例、错误提示完善），等待闸门与人工验收；#4 本地脱敏日志与 PyInstaller 打包分发待开始。
+M1 语音对话 MVP（#1）、M2 电脑操作代理（#2）、M3 设置界面与开机自启（#3）已归档完成。M3 日常可用与分发进行中：剩余「本地脱敏日志」「打包分发与使用说明」由 #4 承接，下一步开始 #4。
