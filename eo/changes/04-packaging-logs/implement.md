@@ -43,3 +43,4 @@
 |---|---|---|---|
 | P-1 | `packaging/installer.iss` `InitializeUninstall` | 交互式卸载询问删除/保留（默认保留）；`UninstallSilent` 静默卸载不弹窗直接保留 | `tests/test_packaging.py::test_installer_script_is_chinese_per_user_and_prompts_on_uninstall` ✅ |
 | P-2 | `packaging/languages/ChineseSimplified.isl`、`scripts/build_installer.py` | 中文语言文件随仓提交（离线可用）；缺失时构建脚本明确报错而非静默编译英文包 | ISCC 编译成功，191 passed ✅ |
+| W-1 | `packaging/languages/ChineseSimplified.isl`、`packaging/使用说明.txt`、`tests/test_packaging_edges.py` | 验收反馈安装向导中文乱码：语言文件与使用说明均为 UTF-8 无 BOM，Inno Setup 6.2 按系统 GBK 解析；补 UTF-8 BOM 后重新编译并加编码断言 | `pytest tests/test_packaging.py tests/test_packaging_edges.py -q` ✅ 15 passed；产物中「安装」以 UTF-16 正确编码、无乱码字节 |

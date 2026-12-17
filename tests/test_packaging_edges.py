@@ -65,7 +65,9 @@ def test_installer_iss_has_utf8_bom_and_arch_x64_and_language_content():
     text = raw.decode("utf-8-sig")
     assert "ArchitecturesAllowed=x64" in text
     assert "ArchitecturesInstallIn64BitMode=x64" in text
-    language = (ROOT / "packaging" / "languages" / "ChineseSimplified.isl").read_text(encoding="utf-8")
+    assert (ROOT / "packaging" / "languages" / "ChineseSimplified.isl").read_bytes().startswith(b"\xef\xbb\xbf"), "语言文件需 UTF-8 BOM，否则 Inno Setup 6.2 按 GBK 解析出现乱码"
+    assert (ROOT / "packaging" / "使用说明.txt").read_bytes().startswith(b"\xef\xbb\xbf")
+    language = (ROOT / "packaging" / "languages" / "ChineseSimplified.isl").read_text(encoding="utf-8-sig")
     assert "下一步" in language or "安装" in language
 
 
