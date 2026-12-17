@@ -2,9 +2,37 @@
 
 English | [简体中文](README.md)
 
-A voice conversation assistant for Windows desktop users: hold `Ctrl+Shift+Space` (configurable), speak a sentence, release, and hear a spoken answer from DeepSeek. You can also ask it to look at the screen, click, and type to complete tasks on your computer. High-risk actions trigger a voice confirmation first, and you can interrupt at any time with the hotkey.
+[![Release](https://img.shields.io/github/v/release/qi800853/voice-assistant?style=flat-square&color=7DD3FC)](https://github.com/qi800853/voice-assistant/releases/latest)
+![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%2064--bit-0078D6?style=flat-square&logo=windows&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+
+[![Download v0.1.0](https://img.shields.io/badge/Download-v0.1.0_Windows_Installer-7DD3FC?style=for-the-badge&logo=github&logoColor=0B1224)](https://github.com/qi800853/voice-assistant/releases/latest)
+
+**Download**: [v0.1.0 Windows installer](https://github.com/qi800853/voice-assistant/releases/download/v0.1.0/VoiceAssistant-Setup-0.1.0.exe) · [All releases](https://github.com/qi800853/voice-assistant/releases/latest)
+
+A **Windows voice assistant** and **computer use** desktop agent powered by **DeepSeek** (ASR + LLM + TTS), built with **PySide6**: **push-to-talk** voice chat, on-screen automation with voice confirmation, and a one-click Windows **installer**. Hold the hotkey (default `Ctrl+Shift+Space`, configurable), speak, and release to hear a spoken answer; you can also ask it to look at the screen, click, and type to complete tasks on your computer. High-risk actions trigger a voice confirmation first, and you can interrupt at any time with the hotkey.
 
 > Requires your own DeepSeek API Key. Speech and model capabilities use only the official DeepSeek API (internet connection required). Windows 10/11 64-bit only.
+
+**Highlights**
+- **One-sentence voice conversation**: Hold the hotkey, speak, release, and the assistant recognizes, answers, and reads the reply aloud. Press the hotkey again while thinking or speaking to interrupt immediately
+- **Computer use that can see the screen**: Say "帮我打开记事本并输入今天的待办" (open Notepad and type today's to-do list) and it takes screenshots, clicks, and types while the capsule shows every step in real time
+- **High-risk voice confirmation**: Deleting files, sending messages, paying/ordering, submitting forms, shutting down/restarting, or installing software triggers a voice confirmation first; say "确认" (confirm) while holding the hotkey to proceed, or abort at any time
+- **Dark settings window**: DPAPI-encrypted DeepSeek API Key, voice and sound-volume controls, arbitrary recorded hotkey, and one-click start-on-login
+- **One-click installer and local logs**: Chinese setup wizard, per-user install without admin rights, optional keep/delete of settings and logs on uninstall, plus local 1 MB × 3 redacted logs openable from the tray
+
+## Preview
+
+<p align="center">
+  <img src="docs/assets/preview-speaking.png" width="49%" alt="Voice chat: bottom floating capsule shows transcript and answer">
+  <img src="docs/assets/preview-computer-use.png" width="49%" alt="Computer use: capsule sub-panel shows each step">
+</p>
+<p align="center">
+  <img src="docs/assets/preview-confirm.png" width="49%" alt="High-risk action: voice confirmation prompt">
+  <img src="docs/assets/preview-settings.png" width="49%" alt="Dark single-column settings window">
+</p>
+
+> UI notes: bottom dark floating capsule (listening / recognizing / thinking / acting / speaking / error), high-risk confirmation prompt, and dark single-column settings window.
 
 ## Installation (for non-developers)
 

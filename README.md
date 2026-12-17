@@ -2,9 +2,37 @@
 
 简体中文 | [English](README.en.md)
 
-面向 Windows 桌面用户的语音对话助手：按住 `Ctrl+Shift+Space`（可改）说一句话，松开即得到 DeepSeek 的语音回答；也可以让助手看屏、点击、输入，替你在电脑上完成任务。高风险动作执行前会先语音询问，随时可按热键打断。
+[![Release](https://img.shields.io/github/v/release/qi800853/voice-assistant?style=flat-square&color=7DD3FC)](https://github.com/qi800853/voice-assistant/releases/latest)
+![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%2064--bit-0078D6?style=flat-square&logo=windows&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+
+[![Download v0.1.0](https://img.shields.io/badge/Download-v0.1.0_Windows_Installer-7DD3FC?style=for-the-badge&logo=github&logoColor=0B1224)](https://github.com/qi800853/voice-assistant/releases/latest)
+
+**下载**：[v0.1.0 安装包](https://github.com/qi800853/voice-assistant/releases/download/v0.1.0/VoiceAssistant-Setup-0.1.0.exe) · [所有版本 / Releases](https://github.com/qi800853/voice-assistant/releases/latest)
+
+面向 Windows 桌面用户的语音对话与电脑操作助手（Windows voice assistant / computer use）：按住热键（push-to-talk，默认 `Ctrl+Shift+Space`，可改）说一句话，松开即得到 DeepSeek 的语音回答；也可以让助手看屏、点击、输入，替你在电脑上完成任务。高风险动作执行前会先语音询问，随时可按热键打断。
 
 > 需要自备 DeepSeek API Key，语音与模型能力全部走 DeepSeek 官方 API（需联网）；只支持 Windows 10/11 64 位。
+
+**核心亮点**
+- **一句话语音对话**：按住热键说话，松开即自动识别、对话并朗读；思考或播报中再按热键立即打断
+- **能看屏操作电脑**：说「帮我打开记事本并输入今天的待办」，助手截图、点击、输入，并在胶囊子框实时显示每步动作
+- **高风险语音确认**：删除文件、发送消息、支付/下单、提交表单、关机/重启、安装软件前先语音询问，按住热键说「确认」才执行，随时可中止
+- **深色设置窗**：DPAPI 加密保存 DeepSeek API Key、可调音色与音效音量、任意录制组合热键、一键开启开机自启
+- **一键安装包与本地日志**：中文安装向导、当前用户安装无需管理员、卸载可选保留或删除设置与日志；本地 1MB×3 轮转脱敏日志并可从托盘打开
+
+## 预览（Preview）
+
+<p align="center">
+  <img src="docs/assets/preview-speaking.png" width="49%" alt="语音对话：底部悬浮胶囊显示转写与回答">
+  <img src="docs/assets/preview-computer-use.png" width="49%" alt="电脑操作：胶囊子框实时显示每步动作">
+</p>
+<p align="center">
+  <img src="docs/assets/preview-confirm.png" width="49%" alt="高风险动作：语音确认提示">
+  <img src="docs/assets/preview-settings.png" width="49%" alt="深色单列设置窗">
+</p>
+
+> 界面说明：底部深色悬浮胶囊（正在听 / 正在识别 / 正在思考 / 正在操作 / 正在朗读 / 错误）、高风险确认提示，以及深色单列设置窗。
 
 ## 安装（非开发者）
 
