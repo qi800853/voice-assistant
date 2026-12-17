@@ -23,7 +23,7 @@
 - [ ] 通过
 
 ## 已自动验证
-其余 4 条（AC-2~AC-5）：implement 自验通过（191 项 pytest 通过，见 implement.md「自验」节）；eo-test 独立验证见 test.md。
+其余 4 条（AC-2~AC-5）已由 eo-test 独立验证通过（198 项 pytest 通过），见 test.md；implement 自验见 implement.md「自验」节。
 
 ---
 对我说「带我验收」，我按本单逐项带你走：起环境、指路，你只逐项表态。
