@@ -4,7 +4,7 @@ seq: 2
 title: 电脑操作代理
 summary: 一句话让助手看懂屏幕并点击输入，高风险动作先语音确认
 brief: 按住热键说「帮我打开记事本并输入今天的待办」，助手会看屏、点击并输入，完成后语音汇报；高风险动作先语音询问，按住热键说「确认」才继续。启动命令 `.venv/Scripts/python.exe -m voice_assistant`，需在 .env 配置 DEEPSEEK_API_KEY；自动 119 项测试通过，等待闸门与人工验收。
-status: verifying
+status: awaiting-human
 type: feature
 gates: [plan-review, test, code-review]
 base_commit: 57cc437
