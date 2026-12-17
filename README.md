@@ -1,5 +1,7 @@
 # 语音助手
 
+简体中文 | [English](README.en.md)
+
 面向 Windows 桌面用户的语音对话助手：按住 `Ctrl+Shift+Space`（可改）说一句话，松开即得到 DeepSeek 的语音回答；也可以让助手看屏、点击、输入，替你在电脑上完成任务。高风险动作执行前会先语音询问，随时可按热键打断。
 
 > 需要自备 DeepSeek API Key，语音与模型能力全部走 DeepSeek 官方 API（需联网）；只支持 Windows 10/11 64 位。
