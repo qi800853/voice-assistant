@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from PySide6.QtCore import QEvent, QPoint, Qt, Signal
-from PySide6.QtGui import QFont, QShowEvent
+from PySide6.QtGui import QFocusEvent, QFont, QShowEvent
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
@@ -113,6 +113,8 @@ class HotkeyRecorderEdit(QLineEdit):
         self.setReadOnly(True)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.setAttribute(Qt.WidgetAttribute.WA_InputMethodEnabled, False)
+        self.setInputMethodHints(Qt.InputMethodHint.ImhNone)
         self._hotkey = normalize_hotkey(hotkey)
         self._recording = False
         self._display()
@@ -158,6 +160,22 @@ class HotkeyRecorderEdit(QLineEdit):
         if not self._recording:
             self.begin_recording()
 
+    def focusInEvent(self, event: QFocusEvent) -> None:  # noqa: N802
+        super().focusInEvent(event)
+        if not self._recording and event.reason() in (
+            Qt.FocusReason.MouseFocusReason,
+            Qt.FocusReason.TabFocusReason,
+            Qt.FocusReason.BacktabFocusReason,
+            Qt.FocusReason.ShortcutFocusReason,
+        ):
+            self.begin_recording()
+
+    def event(self, event: QEvent) -> bool:
+        if event.type() == QEvent.Type.ShortcutOverride and self._recording:
+            event.accept()
+            return True
+        return super().event(event)
+
     def keyPressEvent(self, event) -> None:  # noqa: N802
         if not self._recording:
             event.ignore()
@@ -169,10 +187,12 @@ class HotkeyRecorderEdit(QLineEdit):
         try:
             combo = qt_key_to_hotkey(event.key(), event.modifiers())
         except HotkeyConfigError as exc:
+            self.setText(f"无效：{exc}")
             self.invalid.emit(str(exc))
             event.accept()
             return
         if combo is None:
+            self.setText("请继续按主键…")
             event.accept()
             return
         self._hotkey = combo
@@ -521,3 +541,5 @@ class SettingsDialog(QDialog):
                 area.x() + (area.width() - self.width()) // 2,
                 area.y() + max(0, (area.height() - self.height()) // 2),
             )
+        self.raise_()
+        self.activateWindow()

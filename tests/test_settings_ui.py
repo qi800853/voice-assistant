@@ -1,6 +1,6 @@
 import pytest
 from PySide6.QtCore import QEvent, Qt
-from PySide6.QtGui import QKeyEvent
+from PySide6.QtGui import QFocusEvent, QKeyEvent
 from PySide6.QtWidgets import QDialog, QLabel, QLineEdit
 
 from voice_assistant.config import ConfigError
@@ -55,9 +55,34 @@ def test_hotkey_recorder_records_cancels_and_reports_invalid(qapp):
     invalids = []
     edit.invalid.connect(invalids.append)
     edit.begin_recording()
+    _press(edit, Qt.Key.Key_Left, Qt.KeyboardModifier.ControlModifier)
+    assert edit.hotkey == "ctrl+left" and edit.text() == "Ctrl + Left"
+    edit.begin_recording()
     _press(edit, Qt.Key.Key_F13, Qt.KeyboardModifier.ControlModifier)
     assert invalids and "不支持" in invalids[-1]
     assert edit.recording is True
+    assert "无效" in edit.text()
+    edit.begin_recording()
+    _press(edit, Qt.Key.Key_Shift, Qt.KeyboardModifier.ShiftModifier)
+    assert edit.recording is True
+    assert "主键" in edit.text()
+    edit.close()
+
+
+def test_hotkey_recorder_focus_and_shortcut_override(qapp):
+    edit = HotkeyRecorderEdit("ctrl+shift+space")
+    edit.show()
+    qapp.processEvents()
+    assert edit.recording is False
+    qapp.sendEvent(edit, QFocusEvent(QEvent.Type.FocusIn, Qt.FocusReason.MouseFocusReason))
+    assert edit.recording is True
+    override = QKeyEvent(QEvent.Type.ShortcutOverride, Qt.Key.Key_F, Qt.KeyboardModifier.ControlModifier | Qt.KeyboardModifier.ShiftModifier)
+    assert edit.event(override) is True
+    assert override.isAccepted()
+    edit.cancel_recording()
+    plain = QKeyEvent(QEvent.Type.ShortcutOverride, Qt.Key.Key_F, Qt.KeyboardModifier.ControlModifier)
+    edit.event(plain)
+    assert not plain.isAccepted()
     edit.close()
 
 

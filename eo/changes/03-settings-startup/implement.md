@@ -32,7 +32,7 @@
 | AC-6 | `pytest tests/test_settings.py tests/test_settings_ui.py -q` | ✅ 401/402/403/404/500 文案与 hint；设置窗空 Key/未完成录制/保存异常的错误提示且不关闭 |
 | 设置窗截图 | `.venv/Scripts/python.exe scripts/capture_settings_shot.py` | ✅ `shots/3-settings.png`（465x838） |
 | 启动冒烟 | 临时配置目录运行 `.venv/Scripts/python.exe -m voice_assistant` 3 秒 | ✅ 日志正常启动并监听 `ctrl+shift+space`，无异常 |
-| 全量 | `.venv/Scripts/python.exe -m pytest -q` | ✅ 168 passed（含 M1/M2 回归） |
+| 全量 | `.venv/Scripts/python.exe -m pytest -q` | ✅ 176 passed（含 M1/M2 回归） |
 | AC-1/AC-7 | 人工验收（见 acceptance.md） | ⏳ 待用户验证 |
 
 入口：`.venv/Scripts/python.exe -m voice_assistant`（托盘右键 →「设置…」）
@@ -44,3 +44,4 @@
 | 条目 | 修复位置 | 根因与修法 | 同层验证 |
 |---|---|---|---|
 | P-1 | `src/voice_assistant/app.py` `open_settings` | 打开设置窗前 `hotkey.stop()`，关闭/保存后 `hotkey.set_hotkey(runtime["hotkey"])` 重启，避免录制时误触旧热键 | `tests/test_settings.py::test_global_hotkey_can_switch_combo_without_real_listener` ✅ |
+| W-1 | `src/voice_assistant/settings_ui.py` `HotkeyRecorderEdit`、`SettingsDialog.showEvent` | 验收反馈热键框按组合键无反应：显示时 `raise_()/activateWindow()`，鼠标/Tab/快捷键聚焦即进入录制，录制中接受 `ShortcutOverride` 防组合被吞并禁用输入法，修饰键/非法组合在框内就地提示 | `.venv/Scripts/python.exe -m pytest -q` ✅ 176 passed（新增 `test_hotkey_recorder_focus_and_shortcut_override`） |
