@@ -4,7 +4,7 @@ seq: 3
 title: 设置界面与开机自启
 summary: 可录制热键、调音色音量的深色设置窗，密钥 DPAPI 加密持久化并支持开机自启与单实例
 brief: 托盘右键打开设置窗，可改 DeepSeek API Key（DPAPI 加密保存）、音色、音效音量与任意录制热键，并开启开机自启；保存后立即生效并持久化，第二个实例自动退出。启动命令 `.venv/Scripts/python.exe -m voice_assistant`；自动 168 项测试通过，等待闸门与人工验收。
-status: awaiting-human
+status: verifying
 type: feature
 gates: [plan-review, test, code-review]
 base_commit: 1a7a720
