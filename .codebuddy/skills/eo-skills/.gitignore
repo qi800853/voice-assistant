@@ -1,9 +1,0 @@
-.claude/
-.DS_Store
-__pycache__/
-
-# eo 临时工件不入库
-tmp/
-
-# codegraph 索引不入库
-.codegraph/
