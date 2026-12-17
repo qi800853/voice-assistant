@@ -3,13 +3,15 @@
 **何时读**：改全局热键、录音、音效、ASR/TTS/对话调用前。
 
 ## 参数
-- 全局热键：`Ctrl+Shift+Space`，按下（长按）开始录音，松开结束；pynput 底层键盘监听 + `HotkeyTracker` 忽略自动重复，不依赖窗口焦点
-- 音效：开始 `assets/sounds/voice-start.wav`（plinkfx `confirm`，0.729s，-20.0 LUFS）、结束 `assets/sounds/voice-end.wav`（plinkfx `drop`，0.102s，-20.1 LUFS），均通过 `check_sound`；由 `AudioPlayer.play_effect` 异步播放
+- 全局热键：默认 `ctrl+shift+space`，可在设置窗录制为任意「Ctrl/Alt/Shift ≥1 + 主键」组合（规范化顺序 ctrl+alt+shift+主键，拒绝 Esc/纯修饰键）；pynput 底层键盘监听 + `HotkeyTracker` 忽略自动重复，不依赖窗口焦点；设置窗打开期间暂停监听，保存后按新组合重启
+- 音效：开始 `assets/sounds/voice-start.wav`（plinkfx `confirm`，0.729s，-20.0 LUFS）、结束 `assets/sounds/voice-end.wav`（plinkfx `drop`，0.102s，-20.1 LUFS），均通过 `check_sound`；由 `AudioPlayer.play_effect` 异步播放并按设置音量 0–100（默认 60）缩放样本，`apply_wav_volume` 夹紧到 0–100
 - 录音：16 kHz、单声道、16 位 PCM WAV；短于 0.3 秒或 RMS < 100 判为无效；ASR 上限单次 ≤120 秒、≤8 MiB
 - ASR：`POST https://api.deepseek.com/v1/tools/asr`，multipart `file` 字段，一次返回完整文本，不支持流式
 - 对话：`POST https://api.deepseek.com/chat/completions`，模型 `deepseek-flash`，`thinking: {"type": "disabled"}` 关闭思考以降低延迟
 - TTS：`POST https://api.deepseek.com/v1/tools/tts`，JSON `text`（≤10,000 计费字符）、`voice_id`（`stella` 默认 / `tide`）、`format: wav`；不支持调速与断点续传
+- 配置来源与优先级：真实环境变量 > 用户配置 `%APPDATA%\VoiceAssistant\config.json`（`api_key_enc` 用 DPAPI 加密，音色/音量/热键）> 仓库 `.env`（`dotenv_values` 不污染环境）；`VOICE_ASSISTANT_CONFIG_DIR` 可覆盖配置目录
 - 环境变量：`DEEPSEEK_API_KEY`（必填）、`DEEPSEEK_BASE_URL`、`DEEPSEEK_MODEL`、`DEEPSEEK_TTS_VOICE`
+- 错误码提示：401 API Key 无效、402 余额不足、403 无权限、404 接口地址不正确、500 服务暂时不可用，各自带下一步 hint（见 `deepseek._status_message/_status_hint`）
 - 带工具对话：`chat_with_tools` 走同一 `/chat/completions` 且同样 `thinking.type=disabled`；语音确认复用同一热键录音、ASR 与 TTS，确认语义见 `safety.is_confirmation` / `computer-use.md`
 - 实现入口：`src/voice_assistant/{hotkey,audio,deepseek,conversation,pipeline}.py`
 

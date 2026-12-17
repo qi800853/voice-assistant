@@ -37,8 +37,8 @@ def test_timeout_is_retried_once_then_mapped():
     [
         (400, "asr", "语音识别请求无效，请重试"),
         (408, "asr", "上传超时，请重试"),
-        (500, "chat", "对话失败（HTTP 500），请稍后重试"),
-        (401, "tts", "语音合成失败（HTTP 401），请稍后重试"),
+        (500, "chat", "服务暂时不可用，请稍后重试"),
+        (401, "tts", "API Key 无效或已过期，请在托盘「设置」中检查"),
     ],
 )
 def test_status_mappings(status, method, expected):

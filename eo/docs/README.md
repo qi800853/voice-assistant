@@ -27,6 +27,7 @@ flowchart LR
 | 桌面界面 | `hud.py` 底部深色胶囊各状态；`app.py` 托盘、信号桥与进程入口；`theme.py` token 镜像 DESIGN.md | [modules/hud.md](modules/hud.md) |
 | 配置与密钥 | `config.py` 读取 .env/环境变量；`logging_setup.py` 日志与密钥脱敏 | [modules/config.md](modules/config.md) |
 | 电脑操作代理 | `screen.py` 截图/窗口/UAC 检测；`executor.py` 键鼠执行层；`safety.py` 高风险判定与确认语义；`computer_agent.py` 多步工具循环 | [modules/computer-use.md](modules/computer-use.md) |
+| 设置与启动 | `config.py`/`dpapi.py` 配置与密钥；`hotkey_config.py` 热键规范化；`settings_ui.py` 深色单列设置窗；`autostart.py`/`single_instance.py` 自启与单实例 | [modules/settings.md](modules/settings.md) |
 
 ## 现在到哪
-M1 语音对话 MVP 已归档完成（#1），M2 电脑操作代理已归档完成（#2）：125 项自动测试通过，真实多步操作与高风险语音确认人工验收通过。M3 日常可用与分发进行中：下一步是设置界面与配置持久化、开机自启与单实例。
+M1 语音对话 MVP（#1）与 M2 电脑操作代理（#2）已归档完成。M3 日常可用与分发进行中：#3 设置界面与开机自启已完成实现（深色单列设置窗、任意录制热键、DPAPI 加密 Key、音色/音量热更新、开机自启与单实例、错误提示完善），等待闸门与人工验收；#4 本地脱敏日志与 PyInstaller 打包分发待开始。

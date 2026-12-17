@@ -140,7 +140,26 @@ def decode_wav(wav_bytes: bytes) -> tuple[int, int, bytes]:
     return rate, channels, frames
 
 
+def apply_wav_volume(wav_bytes: bytes, percent: int | float) -> bytes:
+    rate, channels, pcm = decode_wav(wav_bytes)
+    level = max(0.0, min(100.0, float(percent))) / 100.0
+    samples = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) * level
+    scaled = np.clip(np.rint(samples), -32768, 32767).astype(np.int16)
+    return encode_wav(scaled.tobytes(), sample_rate=rate, channels=channels)
+
+
 class AudioPlayer:
+    def __init__(self, effect_volume: int = 60):
+        self._effect_volume = 0
+        self.set_effect_volume(effect_volume)
+
+    @property
+    def effect_volume(self) -> int:
+        return self._effect_volume
+
+    def set_effect_volume(self, percent: int) -> None:
+        self._effect_volume = max(0, min(100, int(percent)))
+
     def play_wav(self, wav_bytes: bytes, stop_event: threading.Event | None = None) -> bool:
         """播放 WAV；stop_event 置位后在一个分片内停下。返回 True 表示完整播完。"""
         rate, channels, pcm = decode_wav(wav_bytes)
@@ -167,9 +186,12 @@ class AudioPlayer:
     def play_effect(self, path: Path | str) -> None:
         target = Path(path)
 
+        volume = self._effect_volume
+
         def run() -> None:
             try:
-                self.play_wav(target.read_bytes())
+                data = apply_wav_volume(target.read_bytes(), volume)
+                self.play_wav(data)
             except Exception as exc:
                 logger.warning("播放音效失败：%s", exc)
 

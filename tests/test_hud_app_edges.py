@@ -53,5 +53,7 @@ def test_global_hotkey_key_name_mapping():
         assert hotkey_module._keyboard_name(key, keyboard) == "shift"
     assert hotkey_module._keyboard_name(keyboard.Key.space, keyboard) == "space"
     assert hotkey_module._keyboard_name(keyboard.KeyCode.from_char(" "), keyboard) == "space"
-    assert hotkey_module._keyboard_name(keyboard.KeyCode.from_char("a"), keyboard) is None
-    assert hotkey_module._keyboard_name(keyboard.Key.esc, keyboard) is None
+    assert hotkey_module._keyboard_name(keyboard.KeyCode.from_char("a"), keyboard) == "a"
+    assert hotkey_module._keyboard_name(keyboard.KeyCode.from_char("5"), keyboard) == "5"
+    assert hotkey_module._keyboard_name(keyboard.KeyCode.from_char("/"), keyboard) is None
+    assert hotkey_module._keyboard_name(keyboard.Key.esc, keyboard) == "esc"

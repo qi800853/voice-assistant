@@ -3,7 +3,7 @@
 ## 怎么工作
 - `src/voice_assistant/deepseek.py` 的 `DeepSeekClient` 封装三个官方接口，全部带 `Authorization: Bearer <key>`：
   - `asr(wav_bytes)` → `POST /v1/tools/asr`，multipart 发送 `file` 字段，取响应 `text` 并去空白。
-  - `chat(messages)` → `POST /chat/completions`，请求体 `{model: deepseek-flash, messages, thinking: {type: disabled}}`，取 `choices[0].message.content`。
+  - `chat(messages)` → `POST /chat/completions`，请求体 `{model: deepseek-flash, messages, thinking: {type: disabled}}`，取 `choices[0].message.content`；`chat_with_tools(messages, tools)` 走同一端点并返回 `AssistantTurn(content, tool_calls, raw_message)` 供电脑操作代理循环使用（详见 `computer-use.md`）。
   - `tts(text)` → `POST /v1/tools/tts`，请求体 `{text, voice_id, format: wav}`，返回音频字节。
 - `_request` 是所有请求的唯一出口：无 Key 时直接抛 `DeepSeekError("未配置 DeepSeek API Key", hint=...)` 且不发请求；每次用 `httpx.Client(transport=..., timeout=...)` 发送，`transport`、`sleep` 可注入；429/503/504 与 `TimeoutException`/`TransportError` 最多重试一次（等待 `retry_delay`），仍失败按中文可读文案抛 `DeepSeekError`，不透传响应体。
 - `has_api_key` 属性供管线判断启动提示；构造时 `register_secret` 登记密钥供全局脱敏。
@@ -21,7 +21,7 @@
 
 ## 会在哪里坏
 - 官方响应结构变化 → `chat`/`asr` 捕获解析异常并提示「返回异常，请稍后重试」。
-- 401/400 等非重试错误文案较通用（如「语音合成请求无效，请重试」），不指向具体原因；超过 10,000 字符的回答会命中这类 400。
+- 401/402/403/404/500 已在 M3 #3 映射为带原因与下一步的中文提示（见 `_status_message/_status_hint`）；400 仍较通用，超过 10,000 字符的回答会命中这类 400。
 - 网络卡住时单次请求最长阻塞工作线程 120 秒；这期间用户再次按热键会开启新轮次并丢弃旧结果，但旧请求仍会跑到返回/超时。
 - 429/503/504 只重试一次；持续繁忙时给用户「服务繁忙，请稍后重试」并保持应用存活。
 

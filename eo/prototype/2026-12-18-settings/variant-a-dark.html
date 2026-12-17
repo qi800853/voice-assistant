@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方案 A · 深色单列设置窗</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body {
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background:
+      radial-gradient(900px 520px at 12% 18%, rgba(56, 189, 248, .22), transparent 60%),
+      radial-gradient(820px 520px at 88% 78%, rgba(129, 140, 248, .28), transparent 62%),
+      linear-gradient(135deg, #0b1224 0%, #131d3a 48%, #1b1f46 100%);
+    display: grid; place-items: center; color: #e8eefc;
+  }
+  .win {
+    width: 520px; border-radius: 20px; overflow: hidden;
+    background: rgba(10, 15, 30, .92);
+    border: 1px solid rgba(255, 255, 255, .14);
+    box-shadow: 0 32px 90px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter: blur(24px) saturate(140%);
+  }
+  .titlebar {
+    height: 58px; display: flex; align-items: center; gap: 12px; padding: 0 20px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .logo {
+    width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+    background: linear-gradient(135deg, #818cf8, #7dd3fc); color: #0b1224; font-weight: 700; font-size: 14px;
+  }
+  .titlebar .t { font-size: 15px; font-weight: 600; color: #f1f5ff; flex: 1; }
+  .close { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: rgba(232,238,252,.55); font-size: 16px; border: 1px solid transparent; }
+  .body { padding: 22px 24px 20px; display: grid; gap: 18px; }
+  .section-label { font-size: 11px; letter-spacing: .12em; color: #7dd3fc; font-weight: 600; margin-bottom: 8px; }
+  .field { display: grid; gap: 7px; }
+  .field-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .field-head label { font-size: 13px; color: #e8eefc; font-weight: 600; }
+  .field-head .sub { font-size: 11px; color: rgba(232,238,252,.45); }
+  .hint { font-size: 11px; line-height: 1.55; color: rgba(232,238,252,.48); }
+  .input, .select {
+    display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.15); border-radius: 10px;
+    font-size: 13px; color: #f1f5ff;
+  }
+  .input .dots { flex: 1; letter-spacing: .08em; color: #cbd5e1; }
+  .chip { font-size: 11px; padding: 3px 8px; border-radius: 7px; color: #86efac; background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.3); white-space: nowrap; }
+  .select { justify-content: space-between; }
+  .select .value { display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: 11px; color: #7dd3fc; background: rgba(125,211,252,.1); border: 1px solid rgba(125,211,252,.25); border-radius: 999px; padding: 2px 8px; }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .slider { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.14); position: relative; }
+  .slider .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 60%; border-radius: 2px; background: linear-gradient(90deg, #7dd3fc, #818cf8); }
+  .slider .knob { position: absolute; left: 60%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #f1f5ff; box-shadow: 0 0 0 4px rgba(125,211,252,.2); }
+  .pct { width: 38px; text-align: right; font-size: 12px; color: #7dd3fc; font-variant-numeric: tabular-nums; }
+  .ghost-btn {
+    font: inherit; font-size: 12px; color: #e8eefc; background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 6px 10px; white-space: nowrap;
+  }
+  .hotkey {
+    border: 1px solid rgba(125,211,252,.65); border-radius: 10px; padding: 10px 12px;
+    background: rgba(125,211,252,.06); display: flex; align-items: center; gap: 8px;
+  }
+  .kbd { font-size: 12px; color: #f1f5ff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); border-radius: 7px; padding: 4px 9px; }
+  .plus { color: rgba(232,238,252,.4); font-size: 11px; }
+  .recording-tag { margin-left: auto; font-size: 11px; color: #7dd3fc; }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
+  .toggle-row .tt { font-size: 13px; color: #f1f5ff; }
+  .toggle-row .ts { font-size: 11px; color: rgba(232,238,252,.45); margin-top: 2px; }
+  .switch { width: 40px; height: 22px; border-radius: 11px; background: linear-gradient(135deg, #818cf8, #7dd3fc); position: relative; flex: none; }
+  .switch::after { content: ""; position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #0b1224; }
+  .divider { height: 1px; background: rgba(255,255,255,.08); }
+  .footer { display: flex; align-items: center; gap: 10px; padding-top: 4px; }
+  .footer .status { flex: 1; font-size: 11px; color: rgba(232,238,252,.4); }
+  .btn { font: inherit; font-size: 13px; border-radius: 10px; padding: 9px 16px; cursor: pointer; border: 1px solid transparent; }
+  .btn.ghost { color: #e8eefc; background: transparent; border-color: rgba(255,255,255,.15); }
+  .btn.primary { color: #0b1224; font-weight: 700; background: linear-gradient(135deg, #7dd3fc, #818cf8); }
+  body.clean .debug-note { display: none; }
+  .debug-note { position: fixed; left: 22px; top: 18px; font-size: 12px; color: rgba(255,255,255,.35); }
+</style>
+</head>
+<body>
+  <div class="debug-note">方案 A · 深色单列设置窗 · 1280×800</div>
+  <div class="win">
+    <div class="titlebar">
+      <div class="logo">语</div>
+      <div class="t">语音助手 · 设置</div>
+      <div class="close">×</div>
+    </div>
+    <div class="body">
+      <div>
+        <div class="section-label">账号与语音</div>
+        <div class="field">
+          <div class="field-head"><label>DeepSeek API Key</label><span class="sub">环境变量优先于此设置</span></div>
+          <div class="input">
+            <span class="dots">sk-••••••••••••••••••••••••</span>
+            <span class="chip">DPAPI 已加密</span>
+          </div>
+          <div class="hint">保存到当前用户配置，使用 Windows DPAPI 加密，仅当前 Windows 用户可解密。</div>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label>朗读音色</label></div>
+        <div class="select">
+          <span class="value">stella <span class="badge">海星 · 女声</span></span>
+          <span style="color:rgba(232,238,252,.5)">▾</span>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-head"><label>音效音量</label><span class="sub">开始 / 结束提示音</span></div>
+        <div class="row">
+          <div class="slider"><div class="fill"></div><div class="knob"></div></div>
+          <span class="pct">60%</span>
+          <button class="ghost-btn">试听</button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div>
+        <div class="section-label">快捷键</div>
+        <div class="field">
+          <div class="field-head"><label>长按说话热键</label><span class="sub">点击后按下新组合</span></div>
+          <div class="hotkey">
+            <span class="kbd">Ctrl</span><span class="plus">+</span>
+            <span class="kbd">Shift</span><span class="plus">+</span>
+            <span class="kbd">Space</span>
+            <span class="recording-tag">请按下新的组合键…</span>
+          </div>
+          <div class="hint">需包含 Ctrl / Alt / Shift 中至少一个修饰键 + 一个主键；按 Esc 取消录制；与系统或其他软件冲突时可能不生效。</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="toggle-row">
+        <div>
+          <div class="tt">开机自动启动</div>
+          <div class="ts">登录 Windows 后自动在系统托盘运行，只允许一个实例</div>
+        </div>
+        <div class="switch"></div>
+      </div>
+      <div class="footer">
+        <span class="status">保存后立即生效</span>
+        <button class="btn ghost">取消</button>
+        <button class="btn primary">保存设置</button>
+      </div>
+    </div>
+  </div>
+<script>
+  if (new URLSearchParams(location.search).has('clean')) document.body.classList.add('clean');
+</script>
+</body>
+</html>

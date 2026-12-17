@@ -13,12 +13,16 @@ cp .env.example .env   # 在 .env 中填入真实的 DEEPSEEK_API_KEY
 ```
 - 必需环境变量：`DEEPSEEK_API_KEY`；可选 `DEEPSEEK_BASE_URL`（默认 `https://api.deepseek.com`）、`DEEPSEEK_MODEL`（默认 `deepseek-flash`）、`DEEPSEEK_TTS_VOICE`（默认 `stella`）
 - `.env` 已 gitignore；`.env.example` 只放占位符；密钥不得出现在代码、文档、日志、提交历史中
+- 用户配置：`%APPDATA%\VoiceAssistant\config.json`（音色、音效音量、热键、DPAPI 加密的 `api_key_enc`）；`VOICE_ASSISTANT_CONFIG_DIR` 可重定向（测试/隔离用）
+- 优先级：真实环境变量 > 用户配置 > 仓库 `.env`
+- 开机自启：`HKCU\Software\Microsoft\Windows\CurrentVersion\Run` 的 `VoiceAssistant` 值；单实例：命名互斥量 `Local\VoiceAssistantSingleInstance`
 
 ## 起停与验证
 ```bash
 .venv/Scripts/python.exe -m voice_assistant          # 启动托盘 + 底部胶囊 HUD
 .venv/Scripts/python.exe -m pytest -q                # 单元测试
 .venv/Scripts/python.exe scripts/capture_hud_shots.py --out eo/changes/02-computer-use/shots --prefix 2  # 渲染 HUD 八状态截图
+.venv/Scripts/python.exe scripts/capture_settings_shot.py  # 渲染设置窗截图
 ```
 - 退出：右键系统托盘图标 →「退出语音助手」
 - 热键：按住 `Ctrl+Shift+Space` 说话，松开结束；播报中再次按下会打断朗读并开始新一轮录音
