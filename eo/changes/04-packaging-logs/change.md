@@ -3,12 +3,12 @@ id: packaging-logs
 seq: 4
 title: 本地脱敏日志与安装包分发
 summary: 本地脱敏轮转日志、托盘日志入口，以及 PyInstaller + Inno Setup 中文安装向导与使用说明
-brief: 本地 1MB×3 脱敏日志与托盘「打开日志文件夹」，可用 PyInstaller + Inno Setup 中文安装向导安装到当前用户（卸载可选保留或删除设置与日志）。安装包 `dist/installer/VoiceAssistant-Setup-0.1.0.exe`，自动 191 项测试通过，等待闸门与人工验收。
-status: awaiting-human
+brief: 本地 1MB×3 脱敏日志与托盘「打开日志文件夹」，PyInstaller 目录产物 + Inno Setup 中文安装向导（当前用户安装、卸载可选保留或删除设置与日志），根 README 与随包使用说明齐全。自动 198 项测试与人工验收均通过。
+status: archived
 type: feature
 gates: [plan-review, test, code-review]
 base_commit: d035504
-commits: []
+commits: [a71056e, 8acbed1, b8a3814, caf5bbb, 22e25a2, c161625, 8a62400, f6bc9db]
 created: 2026-12-18
 ---
 
@@ -25,10 +25,10 @@ M3 还剩「本地脱敏日志」「打包分发与使用说明」两个出口�
 
 ## §2 完成后我应该看到什么
 - [x] AC-1 [人工·阻塞] 运行中文安装向导（当前用户、无需管理员）完成安装；启动已安装的 `VoiceAssistant.exe`，在设置窗填入 Key 保存，长按热键说话得到语音回答（人工：用安装包完整走一遍）
-- [ ] AC-2 [自动·阻塞] 构建脚本产出 PyInstaller 目录产物与 Inno 安装包 `dist/installer/VoiceAssistant-Setup-0.1.0.exe`；包内含 exe、sounds 资源与使用说明；产物不含 `.env`、`config.json` 或密钥；安装脚本为当前用户安装、中文、卸载询问是否删除设置与日志且默认保留
-- [ ] AC-3 [自动·阻塞] 打包 exe 冒烟：用隔离配置目录启动安装目录中的 exe，数秒内写出「启动语音助手」「全局热键已监听」日志且进程存活，无缺失模块/异常退出
-- [ ] AC-4 [自动·阻塞] 本地脱敏日志：写入配置目录 `logs/voice-assistant.log`（`VOICE_ASSISTANT_LOG_DIR` 可覆盖），包含启动与操作记录，API Key 明文不出现在当前与轮转日志（含异常堆栈与 `%` 参数），按 1MB×3 轮转，目录不可写时降级不崩溃
-- [ ] AC-5 [自动·阻塞] 冻结资源与配置：冻结态 `sound_path` 指向打包内置 sounds；autostart 命令为带引号的 exe 路径；打包入口不依赖 `.venv`/仓库相对路径；`VOICE_ASSISTANT_CONFIG_DIR` 仍可重定向；使用说明覆盖安装、填 Key、热键、设置、开机自启、日志、卸载与手动清理、常见错误
+- [x] AC-2 [自动·阻塞] 构建脚本产出 PyInstaller 目录产物与 Inno 安装包 `dist/installer/VoiceAssistant-Setup-0.1.0.exe`；包内含 exe、sounds 资源与使用说明；产物不含 `.env`、`config.json` 或密钥；安装脚本为当前用户安装、中文、卸载询问是否删除设置与日志且默认保留
+- [x] AC-3 [自动·阻塞] 打包 exe 冒烟：用隔离配置目录启动安装目录中的 exe，数秒内写出「启动语音助手」「全局热键已监听」日志且进程存活，无缺失模块/异常退出
+- [x] AC-4 [自动·阻塞] 本地脱敏日志：写入配置目录 `logs/voice-assistant.log`（`VOICE_ASSISTANT_LOG_DIR` 可覆盖），包含启动与操作记录，API Key 明文不出现在当前与轮转日志（含异常堆栈与 `%` 参数），按 1MB×3 轮转，目录不可写时降级不崩溃
+- [x] AC-5 [自动·阻塞] 冻结资源与配置：冻结态 `sound_path` 指向打包内置 sounds；autostart 命令为带引号的 exe 路径；打包入口不依赖 `.venv`/仓库相对路径；`VOICE_ASSISTANT_CONFIG_DIR` 仍可重定向；使用说明覆盖安装、填 Key、热键、设置、开机自启、日志、卸载与手动清理、常见错误
 - [x] AC-6 [人工·非阻塞] 托盘「打开日志文件夹」可打开日志目录，日志中文可读且不含 Key；再次启动同一 exe 只保留一个实例、开启自启后注册表指向安装目录 exe；卸载中文询问可选保留或删除设置日志（人工：过目日志，可顺带走卸载）
 
 ## §3 验收与边界

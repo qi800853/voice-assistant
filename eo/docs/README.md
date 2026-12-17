@@ -31,4 +31,4 @@ flowchart LR
 | 日志与分发 | `logging_setup.py` 本地轮转脱敏日志；`packaging/` + `scripts/build_*.py` PyInstaller 与 Inno Setup 安装包；托盘「打开日志文件夹」；根 `README.md` 与使用说明 | [modules/packaging.md](modules/packaging.md) |
 
 ## 现在到哪
-M1 语音对话 MVP（#1）、M2 电脑操作代理（#2）、M3 设置界面与开机自启（#3）已归档完成。M3 剩余部分 #4「本地脱敏日志与安装包分发」已实现：本地 1MB×3 脱敏日志、托盘日志入口、PyInstaller 目录产物、Inno Setup 中文安装向导（当前用户安装、卸载可选清理）与使用说明，等待闸门与人工验收；验收归档后 M3 完成。
+M1 语音对话 MVP（#1）、M2 电脑操作代理（#2）、M3 日常可用与分发（#3 设置界面与开机自启、#4 本地脱敏日志与安装包分发）全部归档完成。当前可用产物：`dist/installer/VoiceAssistant-Setup-0.1.0.exe`（可用 `scripts/build_dist.py` 与 `scripts/build_installer.py` 重建）；用户向说明见根 `README.md`；未决改进项见 `eo/backlog.md`。
