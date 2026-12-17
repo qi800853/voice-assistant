@@ -3,12 +3,12 @@ id: computer-use
 seq: 2
 title: 电脑操作代理
 summary: 一句话让助手看懂屏幕并点击输入，高风险动作先语音确认
-brief: 按住热键说「帮我打开记事本并输入今天的待办」，助手会看屏、点击并输入，完成后语音汇报；高风险动作先语音询问，按住热键说「确认」才继续。启动命令 `.venv/Scripts/python.exe -m voice_assistant`，需在 .env 配置 DEEPSEEK_API_KEY；自动 119 项测试通过，等待闸门与人工验收。
-status: awaiting-human
+brief: 按住热键说「帮我打开记事本并输入今天的待办」，助手会看屏、点击并输入，完成后语音汇报；高风险动作先语音询问，按住热键说「确认」才继续。启动命令 `.venv/Scripts/python.exe -m voice_assistant`，需在 .env 配置 DEEPSEEK_API_KEY；自动 125 项测试与人工验收均通过。
+status: archived
 type: feature
 gates: [plan-review, test, code-review]
 base_commit: 57cc437
-commits: []
+commits: [82b3bcb, 92d4854, 91a0eb0, c1248bf, e36bd84, 2d3d89c]
 created: 2026-12-18
 ---
 
@@ -25,11 +25,11 @@ created: 2026-12-18
 
 ## §2 完成后我应该看到什么
 - [x] AC-1 [人工·阻塞] 长按热键说「帮我打开记事本并输入今天的待办」，松开后 HUD 显示「正在操作…」及每步动作，记事本被打开并输入文字，结束有语音与文字汇报（人工：现场演示一次）
-- [ ] AC-2 [自动·阻塞] 模拟截图 + mock 模型返回 click/type_text/open_app，代理按序执行并把动作结果（含新截图）回传模型直到完成；HUD 收到 acting 步骤更新
-- [ ] AC-3 [自动·阻塞] 执行层覆盖 click/double_click/right_click/move/drag/scroll/type_text/press_key/hotkey/open_app；越界坐标被拒绝并返回可读错误给模型，不崩溃
-- [ ] AC-4 [自动·阻塞] 多步循环受最大步数与超时限制；达到上限、模型结束或报错时停止并给可读总结；普通问答不调用工具，行为与 M1 一致
-- [ ] AC-5 [自动·阻塞] 高风险动作执行前暂停：播放语音询问并显示等待确认；按住热键说「确认」继续执行；说其他内容（含「取消」「不要」）取消且不执行，语音/文字告知
-- [ ] AC-6 [自动·阻塞] 操作执行中按下热键立即中止循环并回到新一轮录音，之后不再产生键鼠动作；UAC/锁屏/无权限给可读提示不崩溃
+- [x] AC-2 [自动·阻塞] 模拟截图 + mock 模型返回 click/type_text/open_app，代理按序执行并把动作结果（含新截图）回传模型直到完成；HUD 收到 acting 步骤更新
+- [x] AC-3 [自动·阻塞] 执行层覆盖 click/double_click/right_click/move/drag/scroll/type_text/press_key/hotkey/open_app；越界坐标被拒绝并返回可读错误给模型，不崩溃
+- [x] AC-4 [自动·阻塞] 多步循环受最大步数与超时限制；达到上限、模型结束或报错时停止并给可读总结；普通问答不调用工具，行为与 M1 一致
+- [x] AC-5 [自动·阻塞] 高风险动作执行前暂停：播放语音询问并显示等待确认；按住热键说「确认」继续执行；说其他内容（含「取消」「不要」）取消且不执行，语音/文字告知
+- [x] AC-6 [自动·阻塞] 操作执行中按下热键立即中止循环并回到新一轮录音，之后不再产生键鼠动作；UAC/锁屏/无权限给可读提示不崩溃
 - [x] AC-7 [人工·非阻塞] 操作与确认提示的 HUD 文字清晰可读、不抢焦点，语音汇报听感自然（人工：观看一次完整操作过程）
 
 ## §3 验收与边界

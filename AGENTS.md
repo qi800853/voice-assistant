@@ -2,7 +2,7 @@
 
 面向 Windows 桌面用户的语音对话助手：长按 Ctrl+Shift+Space 说话，松开后经 DeepSeek 官方 ASR 转写、模型理解并回答，回复用 TTS 朗读；需要时可替用户在屏幕上点击、输入、打开应用。
 边界：只做 Windows 桌面端；语音与模型能力全部走 DeepSeek 官方 API，不自建模型、不做听写粘贴模式、不做云端服务。
-当前阶段：M2 电脑操作代理（进行中，详见 eo/docs/milestones.md）
+当前阶段：M3 日常可用与分发（进行中，详见 eo/docs/milestones.md）
 
 ## 北极星
 > 按住 Ctrl+Shift+Space 说一句话并松手，就能听到助手用语音给出答案，并看着它替自己在屏幕上点击、输入、打开应用完成任务。
