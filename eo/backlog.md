@@ -13,3 +13,8 @@
 - [2026-12-18-settings-save-order] 设置保存改为先写配置再改开机自启，或失败时回滚注册表（来源：#3 代码审查 P2）
 - [2026-12-18-single-instance-feedback] 第二个实例启动时给出托盘提示或唤醒已有实例（来源：#3 代码审查 P2）
 - [2026-12-18-settings-clear-key] 设置窗支持清除已保存的 DPAPI Key（来源：#3 代码审查 P2）
+- [2026-12-18-installer-running-app] 安装/卸载前检测运行中的语音助手（AppMutex/提示退出或自动关闭），避免文件占用导致升级/卸载失败（来源：#4 代码审查 R-1）
+- [2026-12-18-frozen-smoke-imports] 打包冒烟增加录音/播放/键鼠依赖的导入自检，或在验收中实测安装版电脑操作（来源：#4 代码审查 P2）
+- [2026-12-18-installer-language-warnings] 换用与 Inno Setup 6.2 完全匹配的中文语言文件，消除编译警告与少量英文回退（来源：#4 代码审查 P2）
+- [2026-12-18-code-signing-update] exe 与安装包代码签名及自动更新（来源：#4 代码审查 P2）
+- [2026-12-18-uninstall-custom-config] 卸载删除配置时覆盖自定义 `VOICE_ASSISTANT_CONFIG_DIR` 或提供说明提示（来源：#4 代码审查 P2）
