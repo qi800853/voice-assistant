@@ -4,7 +4,7 @@ seq: 1
 title: 语音对话 MVP
 summary: 长按热键说一句话，松开即看到文字并听到 DeepSeek 语音回答
 brief: 按住 Ctrl+Shift+Space 说一句话，松开后底部胶囊显示转写与回答并朗读出来。启动命令 `.venv/Scripts/python.exe -m voice_assistant`，需先在 .env 填入 DEEPSEEK_API_KEY；自动项自验通过，等待闸门与人工验收。
-status: implementing
+status: awaiting-human
 type: bootstrap
 gates: [plan-review, test, code-review]
 base_commit: 59a4f99
