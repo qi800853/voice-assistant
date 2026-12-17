@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方案 A · 底部深色悬浮胶囊</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(900px 500px at 12% 18%, rgba(56, 189, 248, .25), transparent 60%),
+      radial-gradient(800px 520px at 88% 78%, rgba(129, 140, 248, .30), transparent 62%),
+      radial-gradient(700px 500px at 70% 12%, rgba(45, 212, 191, .18), transparent 60%),
+      linear-gradient(135deg, #0b1224 0%, #131d3a 48%, #1b1f46 100%);
+  }
+  /* 模拟桌面窗口，检验 HUD 不遮挡主工作区 */
+  .mock-window {
+    position: absolute; left: 72px; top: 64px; width: 760px; height: 520px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 14px; backdrop-filter: blur(6px);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+    overflow: hidden;
+  }
+  .mock-title { height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: rgba(255,255,255,.05); }
+  .mock-title i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.25); display: inline-block; }
+  .mock-title span { margin-left: 10px; font-size: 12px; color: rgba(255,255,255,.45); }
+  .mock-body { padding: 28px 30px; display: grid; gap: 14px; }
+  .mock-line { height: 12px; border-radius: 6px; background: rgba(255,255,255,.09); }
+  .mock-line.w1 { width: 46%; height: 18px; background: rgba(255,255,255,.16); }
+  .mock-line.w2 { width: 86%; } .mock-line.w3 { width: 72%; } .mock-line.w4 { width: 60%; }
+  .mock-block { margin-top: 10px; height: 150px; border-radius: 10px; background: rgba(255,255,255,.05); border: 1px dashed rgba(255,255,255,.12); }
+  .hint-top { position: absolute; right: 32px; top: 28px; font-size: 12px; color: rgba(255,255,255,.35); letter-spacing: .04em; }
+
+  /* 状态切换面板（截图时 ?clean=1 隐藏） */
+  .switcher { position: fixed; left: 24px; bottom: 24px; display: flex; gap: 8px; z-index: 20; }
+  .switcher button {
+    font: inherit; font-size: 12px; color: rgba(255,255,255,.75); cursor: pointer;
+    padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18);
+    background: rgba(15, 23, 42, .55); backdrop-filter: blur(8px);
+  }
+  .switcher button.on { color: #0b1224; background: #7dd3fc; border-color: transparent; font-weight: 600; }
+  body.clean .switcher, body.clean .hint-top { display: none; }
+
+  /* HUD：底部居中悬浮胶囊 */
+  .hud {
+    position: fixed; left: 50%; bottom: 56px; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    pointer-events: none; z-index: 10;
+  }
+  .pill {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 22px; min-height: 56px;
+    border-radius: 28px;
+    background: rgba(10, 15, 30, .78);
+    border: 1px solid rgba(255, 255, 255, .14);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter: blur(22px) saturate(140%);
+    color: #e8eefc; transition: all .22s cubic-bezier(.22,.8,.3,1);
+    max-width: 720px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #64748b; flex: none; }
+  .label { font-size: 15px; letter-spacing: .01em; white-space: nowrap; }
+  .kbd {
+    font-size: 11px; color: rgba(232,238,252,.62); padding: 3px 8px; border-radius: 7px;
+    border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.05); white-space: nowrap;
+  }
+  .answer {
+    max-width: 680px; padding: 18px 22px 16px; border-radius: 22px;
+    background: rgba(10, 15, 30, .84);
+    border: 1px solid rgba(255, 255, 255, .14);
+    box-shadow: 0 22px 60px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter: blur(24px) saturate(140%);
+    color: #e8eefc; display: none;
+  }
+  .answer .q { font-size: 13px; color: #8fa3c8; margin-bottom: 10px; display: flex; gap: 8px; align-items: baseline; }
+  .answer .q b { font-weight: 600; color: #7dd3fc; font-size: 11px; letter-spacing: .08em; }
+  .answer .a { font-size: 16px; line-height: 1.65; color: #f1f5ff; }
+  .answer .foot { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+  .answer .foot .hint { font-size: 11px; color: rgba(232,238,252,.45); }
+
+  /* 波纹 / 音量条 */
+  .wave { display: none; align-items: center; gap: 3px; height: 22px; }
+  .wave i { width: 3px; border-radius: 2px; background: linear-gradient(180deg, #7dd3fc, #818cf8); animation: bounce 1s ease-in-out infinite; }
+  .wave i:nth-child(1) { height: 7px; animation-delay: 0s; }
+  .wave i:nth-child(2) { height: 14px; animation-delay: .12s; }
+  .wave i:nth-child(3) { height: 20px; animation-delay: .24s; }
+  .wave i:nth-child(4) { height: 11px; animation-delay: .36s; }
+  .wave i:nth-child(5) { height: 17px; animation-delay: .18s; }
+  .wave i:nth-child(6) { height: 9px; animation-delay: .3s; }
+  .wave i:nth-child(7) { height: 15px; animation-delay: .06s; }
+  @keyframes bounce { 0%,100% { transform: scaleY(.45); opacity: .6; } 50% { transform: scaleY(1); opacity: 1; } }
+
+  .spinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.18); border-top-color: #7dd3fc; animation: spin .8s linear infinite; display: none; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* 状态：recording */
+  .hud[data-state="recording"] .pill { border-color: rgba(125, 211, 252, .55); box-shadow: 0 0 0 4px rgba(125, 211, 252, .12), 0 20px 50px rgba(0,0,0,.5); }
+  .hud[data-state="recording"] .dot { display: none; }
+  .hud[data-state="recording"] .wave { display: flex; }
+  .hud[data-state="recording"] .label { color: #f8fbff; }
+  .hud[data-state="recording"] .timer { font-variant-numeric: tabular-nums; font-size: 13px; color: #7dd3fc; }
+
+  /* 状态：recognizing / thinking */
+  .hud[data-state="recognizing"] .spinner,
+  .hud[data-state="thinking"] .spinner { display: block; }
+  .hud[data-state="recognizing"] .dot,
+  .hud[data-state="thinking"] .dot { display: none; }
+  .hud[data-state="thinking"] .pill { border-color: rgba(129, 140, 248, .5); }
+  .hud[data-state="thinking"] .spinner { border-top-color: #a5b4fc; }
+
+  /* 状态：speaking */
+  .hud[data-state="speaking"] .pill { display: none; }
+  .hud[data-state="speaking"] .answer { display: block; }
+  .hud[data-state="speaking"] .dot { background: #34d399; box-shadow: 0 0 0 4px rgba(52, 211, 153, .18); animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.72); opacity: .55; } }
+  .speak-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 12px; color: #86efac; }
+
+  /* 状态：error */
+  .hud[data-state="error"] .pill { border-color: rgba(248, 113, 113, .6); background: rgba(38, 12, 18, .86); }
+  .hud[data-state="error"] .dot { background: #f87171; box-shadow: 0 0 0 4px rgba(248, 113, 113, .16); }
+  .hud[data-state="error"] .label { color: #fecaca; }
+  .hud[data-state="error"] .kbd { color: #fca5a5; border-color: rgba(248, 113, 113, .35); }
+
+  /* idle 提示 */
+  .hud[data-state="idle"] .pill { opacity: .88; }
+  .hud[data-state="idle"] .dot { background: #7dd3fc; box-shadow: 0 0 0 4px rgba(125, 211, 252, .14); }
+
+  .sub { font-size: 12px; color: rgba(232,238,252,.52); display: none; }
+  .hud[data-state="recognizing"] .sub.show-rec,
+  .hud[data-state="thinking"] .sub.show-think { display: block; }
+  .sub-box { padding: 8px 16px; border-radius: 999px; background: rgba(10,15,30,.55); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(12px); margin-top: -2px; }
+</style>
+</head>
+<body>
+  <div class="hint-top">方案 A · 底部深色悬浮胶囊 · 1280×800</div>
+  <div class="mock-window">
+    <div class="mock-title"><i></i><i></i><i></i><span>模拟的当前工作窗口</span></div>
+    <div class="mock-body">
+      <div class="mock-line w1"></div>
+      <div class="mock-line w2"></div>
+      <div class="mock-line w3"></div>
+      <div class="mock-line w4"></div>
+      <div class="mock-block"></div>
+    </div>
+  </div>
+
+  <div class="switcher" id="switcher">
+    <button data-s="idle">待机</button>
+    <button data-s="recording">录音</button>
+    <button data-s="recognizing">识别</button>
+    <button data-s="thinking">思考</button>
+    <button data-s="speaking">播报</button>
+    <button data-s="error">错误</button>
+  </div>
+
+  <div class="hud" id="hud" data-state="speaking">
+    <div class="answer">
+      <div class="speak-row"><span class="dot"></span><span>正在朗读…</span><span style="color:rgba(232,238,252,.4)">· 再按热键可打断</span></div>
+      <div class="q"><b>你</b><span>明天北京天气怎么样？适合去颐和园吗？</span></div>
+      <div class="a">明天北京晴，最高 12℃，北风 3 级，早晚偏凉。颐和园逛半天没问题，建议十点后再去，带上外套。</div>
+      <div class="foot">
+        <span class="hint">回答来自 deepseek-flash</span>
+        <span class="kbd">Ctrl + Shift + Space 按住说话</span>
+      </div>
+    </div>
+
+    <div class="pill">
+      <span class="dot"></span>
+      <span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="spinner"></span>
+      <span class="label" id="label">正在听…</span>
+      <span class="timer" id="timer">0:03</span>
+      <span class="kbd" id="kbd">松开结束</span>
+    </div>
+    <div class="sub sub-box" id="sub">识别：明天北京天气怎么样？适合去颐和园吗？</div>
+  </div>
+
+<script>
+  const hud = document.getElementById('hud');
+  const label = document.getElementById('label');
+  const kbd = document.getElementById('kbd');
+  const timer = document.getElementById('timer');
+  const sub = document.getElementById('sub');
+  const states = {
+    idle:        { label: '按住热键说话', kbd: 'Ctrl + Shift + Space', timer: '', sub: '' },
+    recording:   { label: '正在听…', kbd: '松开结束', timer: '0:03', sub: '' },
+    recognizing: { label: '正在识别…', kbd: 'Esc 取消', timer: '', sub: '识别中…' },
+    thinking:    { label: '正在思考…', kbd: '', timer: '', sub: '明天北京天气怎么样？适合去颐和园吗？' },
+    speaking:    { label: '', kbd: '', timer: '', sub: '' },
+    error:       { label: '未配置 DeepSeek API Key', kbd: '在 .env 中设置 DEEPSEEK_API_KEY', timer: '', sub: '' },
+  };
+  function setState(s) {
+    hud.dataset.state = s;
+    const c = states[s];
+    label.textContent = c.label;
+    kbd.textContent = c.kbd;
+    kbd.style.display = c.kbd ? '' : 'none';
+    timer.textContent = c.timer;
+    timer.style.display = c.timer ? '' : 'none';
+    sub.textContent = c.sub;
+    document.querySelectorAll('#switcher button').forEach(b => b.classList.toggle('on', b.dataset.s === s));
+  }
+  document.querySelectorAll('#switcher button').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.s; }));
+  function applyHash() { setState((location.hash || '#speaking').slice(1)); }
+  window.addEventListener('hashchange', applyHash);
+  if (new URLSearchParams(location.search).has('clean')) document.body.classList.add('clean');
+  applyHash();
+</script>
+</body>
+</html>

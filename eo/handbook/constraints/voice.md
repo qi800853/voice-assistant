@@ -3,21 +3,23 @@
 **何时读**：改全局热键、录音、音效、ASR/TTS/对话调用前。
 
 ## 参数
-- 全局热键：`Ctrl+Shift+Space`，按下（长按）开始录音，松开结束；由底层键盘钩子监听，不依赖窗口焦点，需忽略 Windows 按键自动重复
-- 音效：开始、结束各一个，来源 plinkfx MCP（`render_sound`），目标路径 `assets/sounds/voice-start.wav`、`assets/sounds/voice-end.wav`（尚未生成，M1 落地）
-- 录音：单声道 16 位 PCM WAV（16 kHz 或 24 kHz），上限供 ASR 约束：单次 ≤120 秒、≤8 MiB
-- ASR：`POST https://api.deepseek.com/v1/tools/asr`，multipart `file` 字段，一次请求返回完整文本，不支持流式
-- 对话：OpenAI 兼容接口，Base URL `https://api.deepseek.com`，模型 `deepseek-flash`
-- TTS：`POST https://api.deepseek.com/v1/tools/tts`，JSON `text`（≤10,000 计费字符）、`voice_id`（`stella` 默认 / `tide`）、`format`（`wav` 默认 / `pcm` 24 kHz 16 位单声道）；不支持调速与断点续传
-- 密钥：环境变量 `DEEPSEEK_API_KEY`（可放本机 `.env`，不入库）
+- 全局热键：`Ctrl+Shift+Space`，按下（长按）开始录音，松开结束；pynput 底层键盘监听 + `HotkeyTracker` 忽略自动重复，不依赖窗口焦点
+- 音效：开始 `assets/sounds/voice-start.wav`（plinkfx `confirm`，0.729s，-20.0 LUFS）、结束 `assets/sounds/voice-end.wav`（plinkfx `drop`，0.102s，-20.1 LUFS），均通过 `check_sound`；由 `AudioPlayer.play_effect` 异步播放
+- 录音：16 kHz、单声道、16 位 PCM WAV；短于 0.3 秒或 RMS < 100 判为无效；ASR 上限单次 ≤120 秒、≤8 MiB
+- ASR：`POST https://api.deepseek.com/v1/tools/asr`，multipart `file` 字段，一次返回完整文本，不支持流式
+- 对话：`POST https://api.deepseek.com/chat/completions`，模型 `deepseek-flash`，`thinking: {"type": "disabled"}` 关闭思考以降低延迟
+- TTS：`POST https://api.deepseek.com/v1/tools/tts`，JSON `text`（≤10,000 计费字符）、`voice_id`（`stella` 默认 / `tide`）、`format: wav`；不支持调速与断点续传
+- 环境变量：`DEEPSEEK_API_KEY`（必填）、`DEEPSEEK_BASE_URL`、`DEEPSEEK_MODEL`、`DEEPSEEK_TTS_VOICE`
+- 实现入口：`src/voice_assistant/{hotkey,audio,deepseek,conversation,pipeline}.py`
 
 ## 规则
 - 松开热键立刻停录音、播结束音效并送 ASR——核心交互契约，延迟尽量压到最低
-- 录音短于 0.3 秒或检测为静音时直接提示、不调 API——避免 400 与无谓计费
-- TTS 播放期间再次按下热键必须立即停播并开始新录音——这是用户打断助手朗读的唯一方式
-- 音效播放不阻塞录音与请求流水线；结束音效在松键瞬间立刻响
-- 429 / 503 / 504 等错误重试一次并给出用户可见提示，不静默失败
-- 密钥只从环境读取，禁止写入日志、错误弹窗或示例配置——只留占位符
+- 录音短于 0.3 秒或检测为静音时提示「说话时间太短」、不调 API——避免 400 与无谓计费
+- TTS 播放期间再次按下热键必须立即停播（`stop_event` 在每个 50ms 分片检查）并开始新录音；用代际号丢弃旧轮次的晚到结果——这是打断朗读并防止旧回答覆盖新状态的唯一机制
+- 音效异步播放不阻塞录音与请求流水线；结束音效在松键瞬间立刻响
+- 429 / 503 / 504 与网络错误自动重试一次并给出用户可见提示，不静默失败
+- 多轮上下文只保留最近 10 轮、仅内存保存、重启清空；会话历史只在回答生成后提交
+- 密钥只从环境读取，禁止写入日志、错误弹窗或示例配置——日志经 `RedactingFormatter` 与 `redact()` 脱敏
 
 ## 门禁
-- review 按上面规则逐条核对（自动化检查待 M1 建立测试后补）
+- `tests/test_deepseek.py`、`tests/test_audio_hotkey.py`、`tests/test_pipeline.py` 覆盖重试、录音格式、状态流转与打断；review 按上面规则逐条核对

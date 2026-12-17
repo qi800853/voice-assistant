@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方案 B · 右下角浅色卡片</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(900px 560px at 18% 12%, #e0ecff 0%, transparent 65%),
+      radial-gradient(820px 520px at 86% 82%, #e6e1ff 0%, transparent 62%),
+      linear-gradient(135deg, #f4f7fc 0%, #e9eef8 52%, #eef0fb 100%);
+    color: #1e293b;
+  }
+  .mock-window {
+    position: absolute; right: 48px; top: 56px; width: 620px; height: 470px;
+    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
+    box-shadow: 0 22px 60px rgba(30, 41, 59, .12); overflow: hidden;
+  }
+  .mock-title { height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 16px; background: #f8fafc; border-bottom: 1px solid #eef2f7; }
+  .mock-title i { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; display: inline-block; }
+  .mock-title span { margin-left: 10px; font-size: 12px; color: #94a3b8; }
+  .mock-body { padding: 26px 28px; display: grid; gap: 14px; }
+  .mock-line { height: 12px; border-radius: 6px; background: #eef2f8; }
+  .mock-line.w1 { width: 42%; height: 18px; background: #e2e8f0; }
+  .mock-line.w2 { width: 88%; } .mock-line.w3 { width: 70%; } .mock-line.w4 { width: 58%; }
+  .mock-block { margin-top: 8px; height: 140px; border-radius: 10px; background: #f8fafc; border: 1px dashed #dbe3ee; }
+  .hint-top { position: absolute; left: 32px; top: 28px; font-size: 12px; color: #94a3b8; letter-spacing: .04em; }
+
+  .switcher { position: fixed; left: 24px; bottom: 24px; display: flex; gap: 8px; z-index: 20; }
+  .switcher button {
+    font: inherit; font-size: 12px; color: #475569; cursor: pointer;
+    padding: 6px 12px; border-radius: 999px; border: 1px solid #dbe3ee; background: rgba(255,255,255,.85);
+  }
+  .switcher button.on { color: #fff; background: #4f46e5; border-color: transparent; font-weight: 600; }
+  body.clean .switcher, body.clean .hint-top { display: none; }
+
+  /* HUD：右下角浅色卡片 */
+  .hud {
+    position: fixed; right: 32px; bottom: 32px; width: 368px; z-index: 10;
+    background: #ffffff; border-radius: 16px;
+    border: 1px solid #e5eaf3;
+    box-shadow: 0 20px 56px rgba(30, 41, 59, .16), 0 2px 8px rgba(30, 41, 59, .05);
+    overflow: hidden; color: #1e293b;
+    transition: all .22s cubic-bezier(.22,.8,.3,1);
+  }
+  .accent { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: #94a3b8; transition: background .2s; }
+  .card-head {
+    display: flex; align-items: center; gap: 10px; padding: 14px 18px 12px 20px;
+  }
+  .logo {
+    width: 26px; height: 26px; border-radius: 8px; flex: none;
+    background: linear-gradient(135deg, #6366f1, #22d3ee);
+    display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 700;
+  }
+  .head-text { flex: 1; min-width: 0; }
+  .head-text .t { font-size: 13px; font-weight: 600; color: #0f172a; }
+  .head-text .s { font-size: 11px; color: #64748b; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pill-key { font-size: 10px; color: #64748b; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; padding: 3px 6px; white-space: nowrap; }
+
+  .body { padding: 0 18px 16px 20px; }
+  .row { display: none; }
+  .row.active { display: block; }
+
+  .wave { display: flex; align-items: center; gap: 4px; height: 34px; padding: 0 2px; }
+  .wave i { width: 4px; border-radius: 3px; background: linear-gradient(180deg, #6366f1, #22d3ee); animation: bounce 1s ease-in-out infinite; }
+  .wave i:nth-child(1) { height: 10px; } .wave i:nth-child(2) { height: 20px; animation-delay: .1s; }
+  .wave i:nth-child(3) { height: 30px; animation-delay: .2s; } .wave i:nth-child(4) { height: 16px; animation-delay: .3s; }
+  .wave i:nth-child(5) { height: 26px; animation-delay: .15s; } .wave i:nth-child(6) { height: 12px; animation-delay: .25s; }
+  .wave i:nth-child(7) { height: 22px; animation-delay: .05s; } .wave i:nth-child(8) { height: 9px; animation-delay: .35s; }
+  @keyframes bounce { 0%,100% { transform: scaleY(.45); opacity: .55; } 50% { transform: scaleY(1); opacity: 1; } }
+  .timer { font-size: 12px; color: #4f46e5; font-variant-numeric: tabular-nums; margin-left: 10px; }
+  .rec-line { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; font-size: 11px; color: #94a3b8; }
+
+  .quote { font-size: 12px; color: #64748b; background: #f8fafc; border: 1px solid #eef2f7; border-radius: 10px; padding: 8px 10px; margin-bottom: 10px; line-height: 1.5; }
+  .quote b { color: #4f46e5; margin-right: 6px; font-weight: 600; }
+  .answer { font-size: 14px; line-height: 1.68; color: #0f172a; }
+  .typing { display: inline-flex; gap: 4px; align-items: center; height: 22px; }
+  .typing i { width: 6px; height: 6px; border-radius: 50%; background: #818cf8; animation: blink 1.1s infinite; }
+  .typing i:nth-child(2) { animation-delay: .18s; } .typing i:nth-child(3) { animation-delay: .36s; }
+  @keyframes blink { 0%,100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
+
+  .skeleton { display: grid; gap: 8px; }
+  .skeleton span { height: 10px; border-radius: 5px; background: linear-gradient(90deg, #eef2f8 25%, #f8fafc 50%, #eef2f8 75%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; }
+  .skeleton span:nth-child(2) { width: 82%; } .skeleton span:nth-child(3) { width: 62%; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+
+  .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px solid #f1f5f9; font-size: 11px; color: #94a3b8; }
+  .foot .dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; display: inline-block; margin-right: 5px; }
+  .err-box { display: flex; gap: 10px; align-items: flex-start; background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 10px 12px; }
+  .err-box .ic { width: 18px; height: 18px; border-radius: 50%; background: #ef4444; color: #fff; font-size: 12px; display: grid; place-items: center; flex: none; margin-top: 1px; }
+  .err-box .et { font-size: 13px; font-weight: 600; color: #991b1b; }
+  .err-box .es { font-size: 11px; color: #b91c1c; margin-top: 2px; line-height: 1.5; }
+  .history { font-size: 11px; color: #94a3b8; margin-bottom: 6px; }
+
+  .hud[data-state="recording"] .accent { background: #4f46e5; }
+  .hud[data-state="recognizing"] .accent { background: #0ea5e9; }
+  .hud[data-state="thinking"] .accent { background: #8b5cf6; }
+  .hud[data-state="speaking"] .accent { background: #22c55e; }
+  .hud[data-state="error"] .accent { background: #ef4444; }
+  .hud[data-state="idle"] .accent { background: #cbd5e1; }
+</style>
+</head>
+<body>
+  <div class="hint-top">方案 B · 右下角浅色卡片 · 1280×800</div>
+  <div class="mock-window">
+    <div class="mock-title"><i></i><i></i><i></i><span>模拟的当前工作窗口</span></div>
+    <div class="mock-body">
+      <div class="mock-line w1"></div>
+      <div class="mock-line w2"></div>
+      <div class="mock-line w3"></div>
+      <div class="mock-line w4"></div>
+      <div class="mock-block"></div>
+    </div>
+  </div>
+
+  <div class="switcher" id="switcher">
+    <button data-s="idle">待机</button>
+    <button data-s="recording">录音</button>
+    <button data-s="recognizing">识别</button>
+    <button data-s="thinking">思考</button>
+    <button data-s="speaking">播报</button>
+    <button data-s="error">错误</button>
+  </div>
+
+  <div class="hud" id="hud" data-state="speaking">
+    <div class="accent"></div>
+    <div class="card-head">
+      <div class="logo">语</div>
+      <div class="head-text">
+        <div class="t" id="headT">语音助手</div>
+        <div class="s" id="headS">正在朗读回答…</div>
+      </div>
+      <div class="pill-key">Ctrl+Shift+Space</div>
+    </div>
+    <div class="body">
+      <div class="row" data-row="idle">
+        <div class="quote"><b>按住</b>Ctrl+Shift+Space 说话，松开即问；回答会在这里显示并朗读。</div>
+      </div>
+      <div class="row" data-row="recording">
+        <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="timer">0:03</span></div>
+        <div class="rec-line"><span>正在听，松开结束</span><span>开始/结束有提示音</span></div>
+      </div>
+      <div class="row" data-row="recognizing">
+        <div class="quote"><b>你</b>正在识别语音…</div>
+        <div class="skeleton"><span></span><span></span><span></span></div>
+      </div>
+      <div class="row" data-row="thinking">
+        <div class="quote"><b>你</b>明天北京天气怎么样？适合去颐和园吗？</div>
+        <div class="typing"><i></i><i></i><i></i><span style="font-size:12px;color:#94a3b8;margin-left:6px">正在思考…</span></div>
+      </div>
+      <div class="row" data-row="speaking">
+        <div class="history">上一轮 · 今天适合做什么？ → 适合整理文件、出门散步…</div>
+        <div class="quote"><b>你</b>明天北京天气怎么样？适合去颐和园吗？</div>
+        <div class="answer">明天北京晴，最高 12℃，北风 3 级，早晚偏凉。颐和园逛半天没问题，建议十点后再去，带上外套。</div>
+        <div class="foot"><span><span class="dot"></span>正在朗读 · 再按热键可打断</span><span>deepseek-flash</span></div>
+      </div>
+      <div class="row" data-row="error">
+        <div class="err-box">
+          <div class="ic">!</div>
+          <div>
+            <div class="et">未配置 DeepSeek API Key</div>
+            <div class="es">请在项目根目录的 .env 中设置 DEEPSEEK_API_KEY 后重启助手。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const hud = document.getElementById('hud');
+  const headT = document.getElementById('headT');
+  const headS = document.getElementById('headS');
+  const meta = {
+    idle:        ['语音助手', '待机 · 按住热键开始说话'],
+    recording:   ['正在听…', '松开结束并发送'],
+    recognizing: ['正在识别…', '语音转文字'],
+    thinking:    ['正在思考…', 'deepseek-flash 生成回答'],
+    speaking:    ['语音助手', '正在朗读回答…'],
+    error:       ['出错了', '需要检查配置'],
+  };
+  function setState(s) {
+    hud.dataset.state = s;
+    headT.textContent = meta[s][0];
+    headS.textContent = meta[s][1];
+    document.querySelectorAll('.row').forEach(r => r.classList.toggle('active', r.dataset.row === s));
+    document.querySelectorAll('#switcher button').forEach(b => b.classList.toggle('on', b.dataset.s === s));
+  }
+  document.querySelectorAll('#switcher button').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.s; }));
+  function applyHash() { setState((location.hash || '#speaking').slice(1)); }
+  window.addEventListener('hashchange', applyHash);
+  if (new URLSearchParams(location.search).has('clean')) document.body.classList.add('clean');
+  applyHash();
+</script>
+</body>
+</html>

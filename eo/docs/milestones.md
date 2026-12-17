@@ -15,15 +15,15 @@
 ## M1：语音对话 MVP（进行中）
 - 时间：2026-12-18 起
 - 验收画面：启动后托盘出现；按住 Ctrl+Shift+Space 听到开始音效并说话，松开听到结束音效，几秒内悬浮 HUD 显示转写文本与模型回答并听到 TTS 朗读；按住热键可打断朗读重新开始。
-- change：
+- change：#1
 - 出口：
-  - [ ] 项目骨架与依赖清单（Python 3.12 + PySide6，src 布局，启动入口）
-  - [ ] 全局热键长按录音：Ctrl+Shift+Space 按下开始、松开结束，开始/结束音效由 plinkfx 渲染到 assets/sounds/
-  - [ ] DeepSeek ASR 接入：录音 WAV → /v1/tools/asr，失败重试与用户提示
-  - [ ] DeepSeek 对话接入：转写文本走 deepseek-flash 返回回答
-  - [ ] DeepSeek TTS 接入与播放：回答朗读、播放中可被热键打断
-  - [ ] 悬浮 HUD + 托盘：区分 idle/recording/recognizing/thinking/speaking/error 状态并展示文字
-  - [ ] 密钥从本机环境/.env 读取且不进 git，日志脱敏
+  - [ ] 项目骨架与依赖清单（Python 3.12 + PySide6，src 布局，启动入口）（#1）
+  - [ ] 全局热键长按录音：Ctrl+Shift+Space 按下开始、松开结束，开始/结束音效由 plinkfx 渲染到 assets/sounds/（#1）
+  - [ ] DeepSeek ASR 接入：录音 WAV → /v1/tools/asr，失败重试与用户提示（#1）
+  - [ ] DeepSeek 对话接入：转写文本走 deepseek-flash 返回回答（#1）
+  - [ ] DeepSeek TTS 接入与播放：回答朗读、播放中可被热键打断（#1）
+  - [ ] 悬浮 HUD + 托盘：区分 idle/recording/recognizing/thinking/speaking/error 状态并展示文字（#1）
+  - [ ] 密钥从本机环境/.env 读取且不进 git，日志脱敏（#1）
 - 依赖：无
 
 ## M2：电脑操作代理（未开始）

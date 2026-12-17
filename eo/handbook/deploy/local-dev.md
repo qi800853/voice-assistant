@@ -2,19 +2,29 @@
 
 ## 本机事实
 - 操作系统：Windows（win32），工作目录 `C:\语音助手`
-- Python 3.12.10（`python --version`）、git 2.56.1；Node 26 仅备用，本项目不使用；未安装 .NET SDK
-- 尚无应用代码与依赖清单；首个 change 建立项目骨架后在此补安装与启动命令
+- Python 3.12.10、uv 0.13.16、git 2.56.1；Node 26 仅备用，本项目不使用；未安装 .NET SDK
+- 虚拟环境 `.venv/`（不入库），已安装依赖见 `pyproject.toml`（PySide6、sounddevice、numpy、httpx、python-dotenv、pynput、pytest）
 
-## 配置与密钥
-- 必需环境变量：`DEEPSEEK_API_KEY`；可选 `DEEPSEEK_BASE_URL`（默认 `https://api.deepseek.com`）
-- 本机可放 `.env`（已 gitignore）或用户环境变量；`.env.example` 只有占位符
-- 密钥不得出现在代码、文档、日志、提交历史中
+## 安装与配置
+```bash
+uv venv .venv --python 3.12
+uv pip install --python .venv/Scripts/python.exe -e ".[dev]"
+cp .env.example .env   # 在 .env 中填入真实的 DEEPSEEK_API_KEY
+```
+- 必需环境变量：`DEEPSEEK_API_KEY`；可选 `DEEPSEEK_BASE_URL`（默认 `https://api.deepseek.com`）、`DEEPSEEK_MODEL`（默认 `deepseek-flash`）、`DEEPSEEK_TTS_VOICE`（默认 `stella`）
+- `.env` 已 gitignore；`.env.example` 只放占位符；密钥不得出现在代码、文档、日志、提交历史中
+
+## 起停与验证
+```bash
+.venv/Scripts/python.exe -m voice_assistant          # 启动托盘 + 底部胶囊 HUD
+.venv/Scripts/python.exe -m pytest -q                # 单元测试
+.venv/Scripts/python.exe scripts/capture_hud_shots.py # 离屏/窗口渲染 HUD 六状态截图
+```
+- 退出：右键系统托盘图标 →「退出语音助手」
+- 热键：按住 `Ctrl+Shift+Space` 说话，松开结束；播报中再次按下会打断朗读并开始新一轮录音
 
 ## 外部 API 速查（DeepSeek 官方）
-- ASR：`POST https://api.deepseek.com/v1/tools/asr`（multipart `file`，16 位 PCM WAV / Ogg Opus，≤120 秒、≤8 MiB，一次返回全文）
-- TTS：`POST https://api.deepseek.com/v1/tools/tts`（JSON `text` / `voice_id` / `format`，`wav` 或 24 kHz `pcm`）
-- 对话：`https://api.deepseek.com`（OpenAI 兼容），模型 `deepseek-flash`
+- ASR：`POST /v1/tools/asr`（multipart `file`，16 位 PCM WAV / Ogg Opus，≤120 秒、≤8 MiB，一次返回全文）
+- TTS：`POST /v1/tools/tts`（JSON `text` / `voice_id` / `format`，`wav` 或 24 kHz `pcm`，响应为音频字节流）
+- 对话：`POST /chat/completions`（OpenAI 兼容），模型 `deepseek-flash`，`thinking.type=disabled` 关闭思考
 - Computer Use：`deepseek-flash`（V4.1-Flash-1214+）支持，客户端截图与执行动作
-
-## 起停命令
-- 待补（M1 项目骨架落地后填写）
