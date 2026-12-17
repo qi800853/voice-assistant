@@ -8,3 +8,8 @@
 - [2026-12-18-computer-use-multimonitor] 多显示器：按主屏实际原点与尺寸采集和校验坐标（来源：#2 代码审查 P2）
 - [2026-12-18-computer-use-confirm-timeout] 确认等待增加空闲超时，超时按取消处理（来源：#2 代码审查 P2）
 - [2026-12-18-computer-use-type-verify] `type_text` 粘贴后校验或提示失败，避免静默未输入（来源：#2 代码审查 P2）
+- [2026-12-18-settings-env-key-precedence] 环境变量已提供 DeepSeek API Key 时禁用设置窗 Key 输入或在保存时提示环境变量优先，避免修改后重启被覆盖（来源：#3 代码审查 R-1）
+- [2026-12-18-settings-hotkey-system-combos] 录制热键时对 Alt+F4/Ctrl+Tab 等系统级组合给出不可用提示，避免录不进去（来源：#3 代码审查 P2）
+- [2026-12-18-settings-save-order] 设置保存改为先写配置再改开机自启，或失败时回滚注册表（来源：#3 代码审查 P2）
+- [2026-12-18-single-instance-feedback] 第二个实例启动时给出托盘提示或唤醒已有实例（来源：#3 代码审查 P2）
+- [2026-12-18-settings-clear-key] 设置窗支持清除已保存的 DPAPI Key（来源：#3 代码审查 P2）
