@@ -3,7 +3,7 @@
 ## 本机事实
 - 操作系统：Windows（win32），工作目录 `C:\语音助手`
 - Python 3.12.10、uv 0.13.16、git 2.56.1；Node 26 仅备用，本项目不使用；未安装 .NET SDK
-- 虚拟环境 `.venv/`（不入库），已安装依赖见 `pyproject.toml`（PySide6、sounddevice、numpy、httpx、python-dotenv、pynput、pytest）
+- 虚拟环境 `.venv/`（不入库），已安装依赖见 `pyproject.toml`（PySide6、sounddevice、numpy、httpx、python-dotenv、pynput、mss、pyautogui、pyperclip、pytest）
 
 ## 安装与配置
 ```bash
@@ -18,10 +18,12 @@ cp .env.example .env   # 在 .env 中填入真实的 DEEPSEEK_API_KEY
 ```bash
 .venv/Scripts/python.exe -m voice_assistant          # 启动托盘 + 底部胶囊 HUD
 .venv/Scripts/python.exe -m pytest -q                # 单元测试
-.venv/Scripts/python.exe scripts/capture_hud_shots.py # 离屏/窗口渲染 HUD 六状态截图
+.venv/Scripts/python.exe scripts/capture_hud_shots.py --out eo/changes/02-computer-use/shots --prefix 2  # 渲染 HUD 八状态截图
 ```
 - 退出：右键系统托盘图标 →「退出语音助手」
 - 热键：按住 `Ctrl+Shift+Space` 说话，松开结束；播报中再次按下会打断朗读并开始新一轮录音
+- 电脑操作：同一热键说「帮我打开记事本并输入今天的待办」进入操作循环；操作中再按热键会中止并开始新录音；高风险动作会播放语音询问，按住热键说「确认」继续、说其他内容取消
+- 截图/键鼠依赖 Windows 桌面会话；pyautogui 默认启用左上角 FailSafe，鼠标移到屏幕左上角会抛出异常并转为可读错误
 
 ## 外部 API 速查（DeepSeek 官方）
 - ASR：`POST /v1/tools/asr`（multipart `file`，16 位 PCM WAV / Ogg Opus，≤120 秒、≤8 MiB，一次返回全文）

@@ -30,3 +30,4 @@ class HudUpdate:
     answer: str = ""
     message: str = ""
     hint: str = ""
+    detail: str = ""

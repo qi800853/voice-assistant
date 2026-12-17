@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import os
 from pathlib import Path
 
@@ -14,6 +15,7 @@ from PySide6.QtWidgets import QApplication
 
 from voice_assistant.hud import HudWindow
 from voice_assistant.models import (
+    STATE_ACTING,
     STATE_ERROR,
     STATE_IDLE,
     STATE_RECOGNIZING,
@@ -24,7 +26,7 @@ from voice_assistant.models import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT_DIR = ROOT / "eo" / "changes" / "01-voice-mvp" / "shots"
+DEFAULT_OUT_DIR = ROOT / "eo" / "changes" / "02-computer-use" / "shots"
 WIDTH, HEIGHT = 1280, 800
 
 SCENARIOS = [
@@ -49,6 +51,26 @@ SCENARIOS = [
             hint="在项目根目录的 .env 中设置 DEEPSEEK_API_KEY 后重启助手",
         ),
         "error",
+    ),
+    (
+        "acting",
+        HudUpdate(
+            state=STATE_ACTING,
+            transcript="帮我打开记事本并输入今天的待办",
+            detail="查看屏幕（记事本 - 无标题）",
+            hint="再按热键可打断",
+        ),
+        "acting",
+    ),
+    (
+        "confirm",
+        HudUpdate(
+            state=STATE_ACTING,
+            transcript="帮我发送消息",
+            detail="需要确认：点击发送按钮",
+            hint="按住热键说「确认」继续，说其他内容取消",
+        ),
+        "confirm",
     ),
 ]
 
@@ -79,7 +101,12 @@ def make_background() -> QImage:
 
 
 def main() -> int:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", default=str(DEFAULT_OUT_DIR))
+    parser.add_argument("--prefix", default="2")
+    args = parser.parse_args()
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
     app = QApplication.instance() or QApplication([])
     hud = HudWindow()
     hud.show()
@@ -95,9 +122,13 @@ def main() -> int:
         y = HEIGHT - pixmap.height() - 56
         painter.drawPixmap(x, y, pixmap)
         painter.end()
-        target = OUT_DIR / f"2-{name}.png"
+        target = out_dir / f"{args.prefix}-{name}.png"
         canvas.save(str(target))
-        print(f"saved {target.relative_to(ROOT)} ({pixmap.width()}x{pixmap.height()})")
+        try:
+            shown = target.relative_to(ROOT)
+        except ValueError:
+            shown = target
+        print(f"saved {shown} ({pixmap.width()}x{pixmap.height()})")
     hud.close()
     return 0
 

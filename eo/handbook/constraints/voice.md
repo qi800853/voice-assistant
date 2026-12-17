@@ -10,6 +10,7 @@
 - 对话：`POST https://api.deepseek.com/chat/completions`，模型 `deepseek-flash`，`thinking: {"type": "disabled"}` 关闭思考以降低延迟
 - TTS：`POST https://api.deepseek.com/v1/tools/tts`，JSON `text`（≤10,000 计费字符）、`voice_id`（`stella` 默认 / `tide`）、`format: wav`；不支持调速与断点续传
 - 环境变量：`DEEPSEEK_API_KEY`（必填）、`DEEPSEEK_BASE_URL`、`DEEPSEEK_MODEL`、`DEEPSEEK_TTS_VOICE`
+- 带工具对话：`chat_with_tools` 走同一 `/chat/completions` 且同样 `thinking.type=disabled`；语音确认复用同一热键录音、ASR 与 TTS，确认语义见 `safety.is_confirmation` / `computer-use.md`
 - 实现入口：`src/voice_assistant/{hotkey,audio,deepseek,conversation,pipeline}.py`
 
 ## 规则
@@ -18,7 +19,8 @@
 - TTS 播放期间再次按下热键必须立即停播（`stop_event` 在每个 50ms 分片检查）并开始新录音；用代际号丢弃旧轮次的晚到结果——这是打断朗读并防止旧回答覆盖新状态的唯一机制
 - 音效异步播放不阻塞录音与请求流水线；结束音效在松键瞬间立刻响
 - 429 / 503 / 504 与网络错误自动重试一次并给出用户可见提示，不静默失败
-- 多轮上下文只保留最近 10 轮、仅内存保存、重启清空；会话历史只在回答生成后提交
+- 多轮上下文只保留最近 10 轮、仅内存保存、重启清空；会话历史只在回答生成后提交（电脑操作任务以任务 + 最终总结一轮入库）
+- 电脑操作开启时首轮对话带 `computer_*` 工具；无工具调用则行为与 M1 完全一致；确认等待期间按热键只用于说「确认/其他」，不视为打断，操作执行中按热键才中止并开始新录音
 - 密钥只从环境读取，禁止写入日志、错误弹窗或示例配置——日志经 `RedactingFormatter` 与 `redact()` 脱敏
 
 ## 门禁

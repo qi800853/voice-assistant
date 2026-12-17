@@ -12,11 +12,13 @@ from . import theme
 from .audio import AudioPlayer, Recorder
 from .config import load_settings
 from .deepseek import DeepSeekClient
+from .executor import Executor
 from .hotkey import GlobalHotkey
 from .hud import HudWindow
 from .logging_setup import get_logger, redact, setup_logging
 from .models import STATE_ERROR, HudUpdate
 from .pipeline import Pipeline
+from .screen import ScreenCapture
 
 
 class _UiBridge(QObject):
@@ -58,11 +60,15 @@ def main(argv: list[str] | None = None) -> int:
     bridge.updated.connect(hud.apply_update, Qt.ConnectionType.QueuedConnection)
 
     client = DeepSeekClient(settings.api_key, settings.base_url, settings.model, settings.voice_id)
+    screen = ScreenCapture()
+    executor = Executor(bounds_provider=screen.monitor_size)
     pipeline = Pipeline(
         client=client,
         recorder=Recorder(),
         player=AudioPlayer(),
         on_update=bridge.updated.emit,
+        screen=screen,
+        executor=executor,
     )
     hotkey = GlobalHotkey(pipeline.on_hotkey_press, pipeline.on_hotkey_release)
 

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import json
 import time
 from collections.abc import Callable
+from dataclasses import dataclass
 from typing import Any
 
 import httpx
@@ -24,6 +26,22 @@ class DeepSeekError(Exception):
         self.user_message = user_message
         self.hint = hint
         self.status_code = status_code
+
+
+@dataclass
+class ToolCall:
+    id: str
+    name: str
+    arguments: dict[str, Any]
+    raw_arguments: str = ""
+    parse_error: str | None = None
+
+
+@dataclass
+class AssistantTurn:
+    content: str
+    tool_calls: list[ToolCall]
+    raw_message: dict[str, Any]
 
 
 def _status_message(action: str, status: int) -> str:
@@ -128,6 +146,56 @@ class DeepSeekClient:
         if not answer:
             raise DeepSeekError("没有收到回答，请稍后再试")
         return answer
+
+    def chat_with_tools(
+        self,
+        messages: list[dict[str, Any]],
+        tools: list[dict[str, Any]],
+    ) -> AssistantTurn:
+        payload = {
+            "model": self._model,
+            "messages": messages,
+            "tools": tools,
+            "thinking": {"type": "disabled"},
+        }
+        response = self._request("POST", "/chat/completions", "对话", json=payload)
+        try:
+            data = response.json()
+            message = data["choices"][0]["message"]
+        except (ValueError, KeyError, IndexError, TypeError) as exc:
+            raise DeepSeekError("对话返回异常，请稍后重试") from exc
+        content = str(message.get("content") or "").strip()
+        raw_calls = message.get("tool_calls") or []
+        tool_calls: list[ToolCall] = []
+        for index, raw in enumerate(raw_calls):
+            call_id = str(raw.get("id") or f"call_{index}") if isinstance(raw, dict) else f"call_{index}"
+            if not isinstance(raw, dict):
+                tool_calls.append(ToolCall(call_id, "", {}, "", "工具调用格式无效"))
+                continue
+            function = raw.get("function") or {}
+            name = str(function.get("name") or "")
+            raw_arguments = function.get("arguments")
+            if isinstance(raw_arguments, dict):
+                arguments = raw_arguments
+                arguments_text = json.dumps(raw_arguments, ensure_ascii=False)
+            else:
+                arguments_text = str(raw_arguments or "{}")
+                try:
+                    parsed = json.loads(arguments_text or "{}")
+                except json.JSONDecodeError as exc:
+                    tool_calls.append(ToolCall(call_id, name, {}, arguments_text, f"参数不是合法 JSON：{exc.msg}"))
+                    continue
+                if not isinstance(parsed, dict):
+                    tool_calls.append(ToolCall(call_id, name, {}, arguments_text, "参数必须是 JSON 对象"))
+                    continue
+                arguments = parsed
+            tool_calls.append(ToolCall(call_id, name, arguments, arguments_text))
+        raw_message: dict[str, Any] = {"role": "assistant", "content": message.get("content") or ""}
+        if raw_calls:
+            raw_message["tool_calls"] = raw_calls
+        if not tool_calls and not content:
+            raise DeepSeekError("没有收到回答，请稍后再试")
+        return AssistantTurn(content=content, tool_calls=tool_calls, raw_message=raw_message)
 
     def tts(self, text: str) -> bytes:
         payload = {"text": text, "voice_id": self._voice_id, "format": "wav"}

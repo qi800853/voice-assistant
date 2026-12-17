@@ -252,8 +252,10 @@ class HudWindow(QWidget):
         show_wave = update.state == STATE_RECORDING
         show_spinner = update.state in (STATE_RECOGNIZING, STATE_THINKING, STATE_ACTING)
         show_timer = update.state == STATE_RECORDING
-        show_sub = (update.state == STATE_THINKING and bool(update.transcript)) or (
-            update.state == STATE_ERROR and bool(update.hint)
+        show_sub = (
+            (update.state == STATE_THINKING and bool(update.transcript))
+            or (update.state == STATE_ERROR and bool(update.hint))
+            or (update.state == STATE_ACTING and bool(update.detail))
         )
 
         self._dot.setVisible(show_dot)
@@ -277,7 +279,7 @@ class HudWindow(QWidget):
         elif update.state == STATE_THINKING:
             label, kbd = "正在思考…", ""
         elif update.state == STATE_ACTING:
-            label, kbd = "正在操作…", ""
+            label, kbd = "正在操作…", update.hint
         elif update.state == STATE_ERROR:
             label, kbd = update.message or "出错了", ""
         else:
@@ -288,9 +290,15 @@ class HudWindow(QWidget):
             self._kbd.setText(kbd)
             self._kbd.setVisible(bool(kbd))
         if show_sub:
-            self._sub.setText(update.hint if update.state == STATE_ERROR else update.transcript)
+            if update.state == STATE_ERROR:
+                sub_text = update.hint
+            elif update.state == STATE_ACTING:
+                sub_text = update.detail
+            else:
+                sub_text = update.transcript
+            self._sub.setText(sub_text)
             self._sub.setMaximumWidth(theme.HUD_MAX_WIDTH)
-            self._sub.setWordWrap(update.state == STATE_ERROR)
+            self._sub.setWordWrap(update.state in (STATE_ERROR, STATE_ACTING))
         if update.state == STATE_SPEAKING:
             self._quote.setText(update.transcript)
             self._answer.setText(update.answer)

@@ -19,8 +19,8 @@ class Conversation:
     def __len__(self) -> int:
         return len(self._turns)
 
-    def messages_for(self, user_text: str) -> list[dict[str, str]]:
-        messages: list[dict[str, str]] = [{"role": "system", "content": SYSTEM_PROMPT}]
+    def messages_for(self, user_text: str, system_prompt: str | None = None) -> list[dict[str, str]]:
+        messages: list[dict[str, str]] = [{"role": "system", "content": system_prompt or SYSTEM_PROMPT}]
         for user, assistant in self._turns:
             messages.append({"role": "user", "content": user})
             messages.append({"role": "assistant", "content": assistant})
