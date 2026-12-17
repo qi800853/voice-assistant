@@ -4,7 +4,7 @@ seq: 4
 title: 本地脱敏日志与安装包分发
 summary: 本地脱敏轮转日志、托盘日志入口，以及 PyInstaller + Inno Setup 中文安装向导与使用说明
 brief: 本地 1MB×3 脱敏日志与托盘「打开日志文件夹」，可用 PyInstaller + Inno Setup 中文安装向导安装到当前用户（卸载可选保留或删除设置与日志）。安装包 `dist/installer/VoiceAssistant-Setup-0.1.0.exe`，自动 191 项测试通过，等待闸门与人工验收。
-status: verifying
+status: awaiting-human
 type: feature
 gates: [plan-review, test, code-review]
 base_commit: d035504
