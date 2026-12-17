@@ -10,7 +10,7 @@ from voice_assistant.logging_setup import setup_logging
 
 @pytest.fixture(scope="session", autouse=True)
 def _quiet_redacting_logging():
-    setup_logging(level=logging.CRITICAL)
+    setup_logging(level=logging.CRITICAL, file_logging=False)
 
 
 @pytest.fixture(scope="session")

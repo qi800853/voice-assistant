@@ -7,6 +7,7 @@
 - 状态集：`idle` / `recording` / `recognizing` / `thinking` / `acting` / `speaking` / `error`，HUD 必须能区分
 - 组件目录：`src/voice_assistant/hud.py`（`HudWindow` 胶囊、`WaveBars` 波纹、`Spinner` 旋转器）、`src/voice_assistant/settings_ui.py`（`SettingsDialog` 深色单列设置窗、`HotkeyRecorderEdit`）；token 常量在 `src/voice_assistant/theme.py`，数值镜像 `DESIGN.md`（HUD 与 Settings Window 两节）
 - 截图/验收命令：`.venv/Scripts/python.exe scripts/capture_hud_shots.py --out eo/changes/<NN>-<slug>/shots --prefix 2` 与 `.venv/Scripts/python.exe scripts/capture_settings_shot.py` → 输出 HUD 八状态与设置窗截图
+- 托盘菜单：设置… / 打开日志文件夹 / 退出语音助手；安装向导采用 Inno Setup 中文界面与当前用户安装，不新增应用内视觉 token
 
 ## 规则
 - 颜色、圆角、字号、动效时长只从 `DESIGN.md` 取；改动先改 DESIGN.md 与 `theme.py` 并记 Decisions Log——保持 token 唯一来源

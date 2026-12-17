@@ -28,6 +28,7 @@ flowchart LR
 | 配置与密钥 | `config.py` 读取 .env/环境变量；`logging_setup.py` 日志与密钥脱敏 | [modules/config.md](modules/config.md) |
 | 电脑操作代理 | `screen.py` 截图/窗口/UAC 检测；`executor.py` 键鼠执行层；`safety.py` 高风险判定与确认语义；`computer_agent.py` 多步工具循环 | [modules/computer-use.md](modules/computer-use.md) |
 | 设置与启动 | `config.py`/`dpapi.py` 配置与密钥；`hotkey_config.py` 热键规范化；`settings_ui.py` 深色单列设置窗；`autostart.py`/`single_instance.py` 自启与单实例 | [modules/settings.md](modules/settings.md) |
+| 日志与分发 | `logging_setup.py` 本地轮转脱敏日志；`packaging/` + `scripts/build_*.py` PyInstaller 与 Inno Setup 安装包；托盘「打开日志文件夹」；根 `README.md` 与使用说明 | [modules/packaging.md](modules/packaging.md) |
 
 ## 现在到哪
-M1 语音对话 MVP（#1）、M2 电脑操作代理（#2）、M3 设置界面与开机自启（#3）已归档完成。M3 日常可用与分发进行中：剩余「本地脱敏日志」「打包分发与使用说明」由 #4 承接，下一步开始 #4。
+M1 语音对话 MVP（#1）、M2 电脑操作代理（#2）、M3 设置界面与开机自启（#3）已归档完成。M3 剩余部分 #4「本地脱敏日志与安装包分发」已实现：本地 1MB×3 脱敏日志、托盘日志入口、PyInstaller 目录产物、Inno Setup 中文安装向导（当前用户安装、卸载可选清理）与使用说明，等待闸门与人工验收；验收归档后 M3 完成。

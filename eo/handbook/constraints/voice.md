@@ -23,7 +23,7 @@
 - 429 / 503 / 504 与网络错误自动重试一次并给出用户可见提示，不静默失败
 - 多轮上下文只保留最近 10 轮、仅内存保存、重启清空；会话历史只在回答生成后提交（电脑操作任务以任务 + 最终总结一轮入库）
 - 电脑操作开启时首轮对话带 `computer_*` 工具；无工具调用则行为与 M1 完全一致；确认等待期间按热键只用于说「确认/其他」，不视为打断，操作执行中按热键才中止并开始新录音
-- 密钥只从环境读取，禁止写入日志、错误弹窗或示例配置——日志经 `RedactingFormatter` 与 `redact()` 脱敏
+- 密钥只从环境/用户配置读取，禁止写入日志、错误弹窗或示例配置——stderr 与本地轮转文件日志都经 `RedactingFormatter` 与 `redact()` 脱敏；文件日志默认 `%APPDATA%\VoiceAssistant\logs\voice-assistant.log`（1MB×3）
 
 ## 门禁
 - `tests/test_deepseek.py`、`tests/test_audio_hotkey.py`、`tests/test_pipeline.py` 覆盖重试、录音格式、状态流转与打断；review 按上面规则逐条核对

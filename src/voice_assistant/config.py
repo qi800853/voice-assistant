@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
@@ -36,6 +37,13 @@ class ConfigError(Exception):
 
 def project_root() -> Path:
     return Path(__file__).resolve().parents[2]
+
+
+def resource_root() -> Path:
+    meipass = getattr(sys, "_MEIPASS", None)
+    if getattr(sys, "frozen", False) and meipass:
+        return Path(meipass)
+    return project_root()
 
 
 def resolve_config_dir(config_dir: str | Path | None = None) -> Path:
@@ -167,8 +175,17 @@ def save_user_config(config: UserConfig, config_dir: str | Path | None = None) -
     return path
 
 
+def _env_file_candidates() -> list[Path]:
+    candidates = [Path.cwd() / ".env"]
+    if getattr(sys, "frozen", False):
+        candidates.append(Path(sys.executable).resolve().parent / ".env")
+    else:
+        candidates.append(project_root() / ".env")
+    return candidates
+
+
 def _read_env_file() -> dict[str, str]:
-    for candidate in (Path.cwd() / ".env", project_root() / ".env"):
+    for candidate in _env_file_candidates():
         if candidate.is_file():
             values = dotenv_values(candidate)
             return {key: str(value) for key, value in values.items() if value is not None}

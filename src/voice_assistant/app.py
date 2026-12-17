@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sys
 
 from PySide6.QtCore import QObject, Qt, Signal
@@ -16,7 +17,7 @@ from .deepseek import DeepSeekClient
 from .executor import Executor
 from .hotkey import GlobalHotkey
 from .hud import HudWindow
-from .logging_setup import get_logger, redact, setup_logging
+from .logging_setup import get_logger, redact, resolve_log_dir, setup_logging
 from .models import STATE_ERROR, HudUpdate
 from .pipeline import Pipeline
 from .screen import ScreenCapture
@@ -26,6 +27,17 @@ from .single_instance import SingleInstance
 
 class _UiBridge(QObject):
     updated = Signal(object)
+
+
+def open_log_folder() -> bool:
+    try:
+        folder = resolve_log_dir()
+        folder.mkdir(parents=True, exist_ok=True)
+        os.startfile(str(folder))  # type: ignore[attr-defined]
+        return True
+    except Exception as exc:
+        get_logger("app").warning("打开日志文件夹失败：%s", exc)
+        return False
 
 
 def _make_tray_icon() -> QIcon:
@@ -158,6 +170,8 @@ def main(argv: list[str] | None = None) -> int:
     menu = QMenu()
     settings_action = menu.addAction("设置…")
     settings_action.triggered.connect(lambda *_: open_settings())
+    log_action = menu.addAction("打开日志文件夹")
+    log_action.triggered.connect(lambda *_: open_log_folder())
     menu.addSeparator()
     quit_action = menu.addAction("退出语音助手")
     quit_action.triggered.connect(app.quit)

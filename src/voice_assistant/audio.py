@@ -12,7 +12,7 @@ from typing import Any
 
 import numpy as np
 
-from .config import project_root
+from .config import project_root, resource_root
 from .logging_setup import get_logger
 
 logger = get_logger("audio")
@@ -25,11 +25,11 @@ SILENCE_RMS_THRESHOLD = 100.0
 PLAY_CHUNK_SECONDS = 0.05
 RETRY_HINT = "按 Ctrl+Shift+Space 再试一次"
 
-SOUNDS_DIR = project_root() / "assets" / "sounds"
+SOUNDS_DIR = resource_root() / "assets" / "sounds"
 
 
 def sound_path(name: str) -> Path:
-    return SOUNDS_DIR / name
+    return resource_root() / "assets" / "sounds" / name
 
 
 class AudioError(Exception):
