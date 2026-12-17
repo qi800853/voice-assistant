@@ -3,12 +3,12 @@ id: voice-mvp
 seq: 1
 title: 语音对话 MVP
 summary: 长按热键说一句话，松开即看到文字并听到 DeepSeek 语音回答
-brief: 按住 Ctrl+Shift+Space 说一句话，松开后底部胶囊显示转写与回答并朗读出来。启动命令 `.venv/Scripts/python.exe -m voice_assistant`，需先在 .env 填入 DEEPSEEK_API_KEY；自动项自验通过，等待闸门与人工验收。
-status: awaiting-human
+brief: 按住 Ctrl+Shift+Space 说一句话，松开后底部胶囊显示转写与回答并朗读出来。启动命令 `.venv/Scripts/python.exe -m voice_assistant`，需先在 .env 填入 DEEPSEEK_API_KEY；自动 66 项测试与人工验收均通过。
+status: archived
 type: bootstrap
 gates: [plan-review, test, code-review]
 base_commit: 59a4f99
-commits: []
+commits: [937dcf4, 901c662, cbdcae3, 4807f39, 288a548, 94a57a3, 6561c6d]
 created: 2026-12-18
 ---
 
@@ -25,12 +25,12 @@ created: 2026-12-18
 
 ## §2 完成后我应该看到什么
 - [x] AC-1 [人工·阻塞] 配置 Key 后启动，按住 Ctrl+Shift+Space 听到开始音效并说话，松开听到结束音效；几秒后底部胶囊显示转写文本、回答文本并朗读出来（人工：实际长按热键问一句）
-- [ ] AC-2 [自动·阻塞] 模拟按下/松开热键：按下开始录音、松开生成 16 kHz 16 位单声道 WAV，并触发开始/结束音效；不足 0.3 秒或静音时提示「说话时间太短」且不请求 ASR
-- [ ] AC-3 [自动·阻塞] 模拟录音 + mock DeepSeek 下，管线按 ASR→对话→TTS 运行，HUD 状态依次进入 recording→recognizing→thinking→speaking 并显示转写与回答文本
-- [ ] AC-4 [自动·阻塞] 第二次提问携带上一轮问答；超过 10 轮只保留最近 10 轮；重启后历史为空
-- [ ] AC-5 [自动·阻塞] 播报中再次按下热键，TTS 立即停止并进入新一轮录音，旧回答不覆盖新状态
-- [ ] AC-6 [自动·阻塞] 未配置 DEEPSEEK_API_KEY 时启动显示「未配置 DeepSeek API Key」提示且无未捕获异常；日志、界面与错误中不出现密钥明文
-- [ ] AC-7 [自动·阻塞] ASR/对话/TTS 返回 503 或 429 时自动重试一次，仍失败则 HUD 显示可读错误（如「服务繁忙，请稍后重试」），应用存活且可再长按
+- [x] AC-2 [自动·阻塞] 模拟按下/松开热键：按下开始录音、松开生成 16 kHz 16 位单声道 WAV，并触发开始/结束音效；不足 0.3 秒或静音时提示「说话时间太短」且不请求 ASR
+- [x] AC-3 [自动·阻塞] 模拟录音 + mock DeepSeek 下，管线按 ASR→对话→TTS 运行，HUD 状态依次进入 recording→recognizing→thinking→speaking 并显示转写与回答文本
+- [x] AC-4 [自动·阻塞] 第二次提问携带上一轮问答；超过 10 轮只保留最近 10 轮；重启后历史为空
+- [x] AC-5 [自动·阻塞] 播报中再次按下热键，TTS 立即停止并进入新一轮录音，旧回答不覆盖新状态
+- [x] AC-6 [自动·阻塞] 未配置 DEEPSEEK_API_KEY 时启动显示「未配置 DeepSeek API Key」提示且无未捕获异常；日志、界面与错误中不出现密钥明文
+- [x] AC-7 [自动·阻塞] ASR/对话/TTS 返回 503 或 429 时自动重试一次，仍失败则 HUD 显示可读错误（如「服务繁忙，请稍后重试」），应用存活且可再长按
 - [x] AC-8 [人工·非阻塞] 胶囊不抢键盘焦点（在记事本打字时出现不打断输入），托盘可退出并释放热键与录音（人工：触发后在记事本继续打字，再右键托盘退出）
 
 ## §3 验收与边界

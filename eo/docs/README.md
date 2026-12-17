@@ -17,11 +17,11 @@ flowchart LR
 ## 模块
 | 模块 | 一句话 | 详细 |
 |---|---|---|
-| 热键与录音 | `hotkey.py` 全局监听长按热键；`audio.py` 录音、WAV 编解码、静音判定、音效与 TTS 分片播放 | `src/voice_assistant/hotkey.py`、`audio.py` |
-| DeepSeek 服务 | `deepseek.py` 封装 ASR/对话/TTS、错误映射、429/503/504 重试一次 | `src/voice_assistant/deepseek.py` |
-| 对话管线 | `pipeline.py` 状态机、代际隔离与打断、错误恢复；`conversation.py` 最近 10 轮内存上下文 | `src/voice_assistant/pipeline.py`、`conversation.py` |
-| 桌面界面 | `hud.py` 底部深色胶囊六状态；`app.py` 托盘、信号桥与进程入口；`theme.py` token 镜像 DESIGN.md | `src/voice_assistant/hud.py`、`app.py`、`theme.py` |
-| 配置与密钥 | `config.py` 读取 .env/环境变量；`logging_setup.py` 日志与密钥脱敏 | `src/voice_assistant/config.py`、`logging_setup.py` |
+| 热键与录音 | `hotkey.py` 全局监听长按热键；`audio.py` 录音、WAV 编解码、静音判定、音效与 TTS 分片播放 | [modules/hotkey-audio.md](modules/hotkey-audio.md) |
+| DeepSeek 服务 | `deepseek.py` 封装 ASR/对话/TTS、错误映射、429/503/504 重试一次 | [modules/deepseek.md](modules/deepseek.md) |
+| 对话管线 | `pipeline.py` 状态机、代际隔离与打断、错误恢复；`conversation.py` 最近 10 轮内存上下文 | [modules/pipeline.md](modules/pipeline.md) |
+| 桌面界面 | `hud.py` 底部深色胶囊各状态；`app.py` 托盘、信号桥与进程入口；`theme.py` token 镜像 DESIGN.md | [modules/hud.md](modules/hud.md) |
+| 配置与密钥 | `config.py` 读取 .env/环境变量；`logging_setup.py` 日志与密钥脱敏 | [modules/config.md](modules/config.md) |
 
 ## 现在到哪
-M1 语音对话 MVP 已实现，自动项自验 45 项测试通过，等待闸门（eo-test、代码审查）与人工验收（真实麦克风+真实 API 长按对话、托盘退出）；电脑操作代理（M2）尚未开始。
+M1 语音对话 MVP 已归档完成（#1）：真实长按对话与托盘退出验收通过，自动 66 项测试通过。M2 电脑操作代理进行中：下一步是屏幕截图与窗口信息采集，随后接入 `deepseek-flash` Computer Use。
