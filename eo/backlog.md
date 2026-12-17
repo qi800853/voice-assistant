@@ -3,3 +3,8 @@
 - [2026-12-18-voice-thinking-wrap] 思考态用户长问题子框开启换行避免裁切（来源：#1 代码审查 P2）
 - [2026-12-18-voice-tts-long-text] 超过 10,000 计费字符的回答截断或分段朗读（来源：#1 代码审查 P2）
 - [2026-12-18-voice-conversation-lock] `Conversation.messages_for` 加锁快照，消除旧轮次并发读（来源：#1 代码审查 P2）
+- [2026-12-18-computer-use-blocked-converge] 锁屏/UAC 阻塞时直接在代理层终止循环并返回提示，不依赖模型自行收敛（来源：#2 代码审查 R-1）
+- [2026-12-18-computer-use-open-app-whitelist] `open_app` 限制白名单或校验路径/脚本后缀，杜绝绕过确认执行任意可执行文件（来源：#2 代码审查 R-2）
+- [2026-12-18-computer-use-multimonitor] 多显示器：按主屏实际原点与尺寸采集和校验坐标（来源：#2 代码审查 P2）
+- [2026-12-18-computer-use-confirm-timeout] 确认等待增加空闲超时，超时按取消处理（来源：#2 代码审查 P2）
+- [2026-12-18-computer-use-type-verify] `type_text` 粘贴后校验或提示失败，避免静默未输入（来源：#2 代码审查 P2）
